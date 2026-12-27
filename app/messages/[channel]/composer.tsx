@@ -2,6 +2,7 @@
 
 import { SendHorizontal } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { matchPeople, MAX_MESSAGE, mentionBeing, messageLength, withIds, type ChannelPerson } from "@/lib/messages";
@@ -48,13 +49,14 @@ export function Composer({ id, label, people, initial = "", onSubmit, onCancel, 
   function mention(person: ChannelPerson) {
     if (!typing) return;
     const before = `${text.slice(0, typing.start)}@${person.name} `;
-    setText(before + text.slice(cursor));
-    setCursor(before.length);
-    setChosen(0);
-    requestAnimationFrame(() => {
-      field.current?.focus();
-      field.current?.setSelectionRange(before.length, before.length);
+    // At once, so that whatever is typed next goes after the name and not where the cursor was.
+    flushSync(() => {
+      setText(before + text.slice(cursor));
+      setCursor(before.length);
+      setChosen(0);
     });
+    field.current?.focus();
+    field.current?.setSelectionRange(before.length, before.length);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
