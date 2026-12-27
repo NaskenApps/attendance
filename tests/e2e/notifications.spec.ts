@@ -4,6 +4,9 @@ import { choose, expectNoSidewaysScroll, openFromAccountMenu, signInAs } from ".
 import { addEmployeeRow, addProjectRow } from "../helpers/project-data";
 import { apiClient, createAuthUser, sql, uniqueEmail } from "../helpers/database";
 
+// The full browser: the smaller one the other tests run in refuses every notification.
+test.use({ channel: "chromium" });
+
 async function makePerson(project: string, name: string) {
   const email = uniqueEmail("push");
   await addEmployeeRow(project, name, { email, start: "2026-01-01" });
@@ -11,6 +14,7 @@ async function makePerson(project: string, name: string) {
 }
 
 test("notifications are asked for only by pressing the button, chosen for each channel, and end with signing out", async ({ page, context, baseURL }) => {
+  test.setTimeout(60_000);
   const name = `Push ${randomUUID().slice(0, 5)}`;
   const project = await addProjectRow(name);
   const asha = await makePerson(project, "Asha Example");
