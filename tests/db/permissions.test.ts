@@ -377,6 +377,14 @@ const functions: Record<string, Check | Check[]> = {
   ],
   edit_message: [["employeeA"], "select edit_message(:message, 'Changed') is not null as ok"],
   delete_message: [[...managers, "employeeA"], "select delete_message(:message) is not null as ok"],
+  // Only with a browser's own sign-in, which these people don't have here: tests/db/push.test.ts has them.
+  save_push_subscription: [[], `select save_push_subscription('https://fcm.googleapis.com/x', 'B${"a".repeat(86)}', '${"b".repeat(22)}')`],
+  remove_push_subscription: [everyone.filter((who) => who !== "signedOut"), "select remove_push_subscription()"],
+  has_push_subscription: [everyone.filter((who) => who !== "signedOut"), "select not has_push_subscription() as ok"],
+  set_message_choice: [
+    [onProject, "select set_message_choice('all', :project)"],
+    [members, "select set_message_choice('all')"],
+  ],
   mark_messages_read: [onProject, "select mark_messages_read(:message, :project) is not null as ok"],
   weekly_report_grid: [viewers, "select jsonb_array_length(weekly_report_grid(:project) -> 'projects') > 0 as ok"],
 };

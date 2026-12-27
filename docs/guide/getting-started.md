@@ -67,6 +67,20 @@ Everyone in a channel can read it, including the project's managers and the Owne
 
 New messages come in by themselves while you use the page. After 3 minutes without typing, scrolling or moving the mouse, the page stops checking until you do.
 
+## Notifications for Messages
+
+Your phone or computer can tell you about messages while the app is closed.
+
+1. Open [Messages](/messages) and press **Turn on notifications**. It is under the list of channels. It is also in [Settings](/settings#message-notifications). Then allow them when the browser asks.
+2. Do this in each browser you want them in. Signing out turns them off in that browser, so turn them on again after you sign in.
+3. You hear about mentions of you and replies to you. To change that for a channel, choose **All messages**, **Mentions and replies** or **Off** in [Settings](/settings#message-notifications). On a computer the choice is also beside the open channel. It counts in all your browsers.
+4. A notification shows who wrote, the channel and the start of the message, also on a locked screen if your phone shows notifications there. Each channel has one, which changes when a newer message comes. Press it to open the message.
+5. While you have a channel open in front of you, its messages just appear there, without a notification.
+
+**On an iPhone or iPad,** first add the app to the Home Screen: open it in Safari, press the Share button, then **Add to Home Screen**. Open the app from its new icon, sign in, and turn notifications on there.
+
+If the page says that notifications are blocked, allow them for this site in the browser's settings, then reload the page. If there is no button, notifications aren't set up for the app.
+
 ## Needs your attention
 
 The bell at the top of every page shows how many things need you. The same number is in the browser tab's title.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChannelChoice, NotificationSwitch } from "@/app/messages/notifications";
 import { RetentionForm } from "@/app/(app)/leavers/retention-form";
 import { GitHubResultMessage } from "@/components/connect-first";
 import { DataTable } from "@/components/data-table";
@@ -16,6 +17,8 @@ import { formatDate, formatDay } from "@/lib/dates";
 import { isGitHubReady } from "@/lib/github";
 import { githubMessage } from "@/lib/github-return";
 import { isReportEmailReady } from "@/lib/report-emails";
+import { getChannels } from "@/lib/messages-data";
+import { getPush } from "@/lib/push";
 import { getPeopleToShareWith, getSharing } from "@/lib/sharing-data";
 import { createClient } from "@/lib/database/server";
 import { isTeamEmailReady } from "@/lib/team-email";
@@ -96,6 +99,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
         </p>
         <MorningForm morningEmail={attention.morning_email} showTips={attention.show_tips} />
         {isAdmin && <Problems />}
+        <MessageNotifications />
       </Section>
 
       <Section id="display" title="Display">
@@ -191,6 +195,22 @@ function Group({ id, title, children }: { id: string; title: string; children: R
       </h3>
       {children}
     </div>
+  );
+}
+
+/** Nothing at all when the site has no keys for notifications. */
+async function MessageNotifications() {
+  const push = await getPush();
+  if (!push) return null;
+  const channels = (await getChannels()).filter(({ archived }) => !archived);
+  return (
+    <Group id="message-notifications" title="Notifications for Messages">
+      <p className="text-muted-foreground">Turn them on in each browser you want them in. What you choose for a channel counts in all of them.</p>
+      <NotificationSwitch {...push} />
+      {channels.map((channel) => (
+        <ChannelChoice key={channel.project_id} channel={channel} label={channel.name} />
+      ))}
+    </Group>
   );
 }
 

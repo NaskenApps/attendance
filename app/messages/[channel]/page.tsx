@@ -4,6 +4,7 @@ import { requireMember } from "@/lib/auth";
 import { getAskableIn, getChannelPeople, getChannels, getConversation } from "@/lib/messages-data";
 import { getClock } from "@/lib/time-data";
 import { ChannelList } from "../channel-list";
+import { NotificationPanel } from "../notification-panel";
 import { ConversationView } from "./conversation";
 
 export const metadata: Metadata = { title: "Messages" };
@@ -27,6 +28,7 @@ export default async function ChannelPage({ params, searchParams }: PageProps<"/
         {/* A phone shows one at a time: the trail above goes back to the list. */}
         <div className="hidden md:block">
           <ChannelList channels={channels} current={project_id} />
+          <NotificationPanel channel={channels.find((one) => one.project_id === project_id)} />
         </div>
         {/* Made afresh for each channel and each link to a message. */}
         <ConversationView key={`${channel}:${target}`} initial={conversation} people={people} askable={askable} timeZone={timezone} target={target} />

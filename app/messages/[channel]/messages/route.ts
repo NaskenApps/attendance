@@ -1,7 +1,8 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/database/server";
 import { answer, invalid, openChannel } from "@/lib/message-route";
+import { pushMessage } from "@/lib/push";
 
 const asked = z.union([
   // What changed, which an open conversation asks every few seconds.
@@ -42,5 +43,7 @@ export async function POST(request: NextRequest, { params }: RouteContext<"/mess
   if (!parsed.success) return invalid();
   const { id, body, reply_to } = parsed.data;
   const supabase = await createClient();
-  return answer(await supabase.rpc("send_message", { p_project_id, p_id: id, p_body: body, p_reply_to: reply_to ?? undefined }));
+  const saved = await supabase.rpc("send_message", { p_project_id, p_id: id, p_body: body, p_reply_to: reply_to ?? undefined });
+  if (!saved.error) after(() => pushMessage(id));
+  return answer(saved);
 }

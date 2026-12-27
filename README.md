@@ -272,6 +272,7 @@ Phones can add the app to the home screen, where it opens without the browser ar
 - A message is up to 4,000 characters of Markdown, without images. It can answer an earlier one and mention people in the channel, who are stored as profile ids. Its author can change it for 15 minutes and delete it at any time. Whoever can edit the project can delete any message in its channel; only the owner can in Everyone. Deleting removes the text from the database, and the audit log records it without the text. Each person can send 20 messages a minute.
 - The browser makes each message's id, so **Try again** after a lost answer finds the message that was saved and can't send it twice.
 - **Unread:** one row for each person and channel holds the last message read. The sidebar shows the count, worked out on page load. Mentions and replies are also under **New for you**.
+- **Notifications:** web push, off until someone presses **Turn on notifications** in Messages or Settings. Each person hears about mentions and replies, and can choose **All messages** or **Off** for each channel. They are sent after the sender has their answer, from `lib/push.ts`, and the database checks access again at that moment. `public/sw.js` shows them. A browser is tied to its sign-in, so signing out, leaving or being erased forgets it, and so does the push service saying it is gone. See [Notifications](#notifications-optional).
 - **Make a work item**, on a message in a project's channel, opens the usual form with the text and a link back.
 - **Neon's compute hours:** any query keeps the free database awake, and only an open conversation asks for new messages. It asks every 5 seconds while someone is there, every 15 seconds after a minute without a key, tap, scroll or mouse movement, and stops after 3 minutes, or when the tab is hidden. It starts again at once when they come back. The rules are in `lib/message-poller.ts`; no other page has a timer for messages.
 
@@ -481,6 +482,21 @@ Without this, project and report pages say that GitHub isn't connected, and ever
 5. Delete the `.pem` file from your computer. You can generate a new one at any time.
 
 To read a repository that belongs to another GitHub account or organisation, change the app to allow **Any account**. An owner over there then has to install it and choose the repository.
+
+### Notifications (optional)
+
+Without this, Messages works and offers no notifications.
+
+1. Make a pair of keys, once: `npx web-push generate-vapid-keys`. Keep them: with new ones, everyone has to turn notifications on again.
+2. In Vercel, add these for **Production**, then redeploy:
+
+   | Name | Value |
+   | --- | --- |
+   | `VAPID_PUBLIC_KEY` | the public key |
+   | `VAPID_PRIVATE_KEY` | the private key, marked as sensitive |
+   | `VAPID_SUBJECT` | `mailto:` and an address you read, or `https://<your-production-domain>`. The push services use it to reach you if something is wrong |
+
+The messages go through the push service of each person's browser: Google, Mozilla, Apple or Microsoft. They are encrypted, so that service can't read them. The database refuses any other address.
 
 ### Updating the hosted database
 

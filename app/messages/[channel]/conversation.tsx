@@ -258,11 +258,17 @@ export function ConversationView({ initial, people, askable, timeZone, target }:
     const events = ["keydown", "pointerdown", "pointermove", "wheel", "touchmove"];
     for (const event of events) window.addEventListener(event, active, { passive: true });
     document.addEventListener("visibilitychange", show);
+    // A notification arrived while this is open: the service worker hands it over. Nobody being there, so not activity.
+    const pushed = (event: MessageEvent<{ type?: string }>) => {
+      if (event.data?.type === "messages") void mine.now();
+    };
+    navigator.serviceWorker?.addEventListener("message", pushed);
     return () => {
       mine.stop();
       clearTimeout(readTimer.current);
       for (const event of events) window.removeEventListener(event, active);
       document.removeEventListener("visibilitychange", show);
+      navigator.serviceWorker?.removeEventListener("message", pushed);
     };
   }, []);
 

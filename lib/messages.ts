@@ -14,7 +14,11 @@ export type Message = {
   /** The message this one answers. Its text is null once that is deleted. */
   reply: { id: string; author: string; text: string | null } | null;
 };
-export type Channel = { project_id: string | null; name: string; archived: boolean; unread: number };
+/** What to be notified about in a channel. */
+export const choices = ["all", "mentions", "off"] as const;
+export type Choice = (typeof choices)[number];
+
+export type Channel = { project_id: string | null; name: string; archived: boolean; unread: number; choice: Choice };
 export type ChannelPerson = { id: string; name: string };
 export type Conversation = {
   project_id: string | null;

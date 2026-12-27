@@ -76,6 +76,12 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             a message removes its text for good, and leaves a line saying that a message was deleted.
           </li>
           <li>
+            <strong>Notifications:</strong> only if you turn them on: the address your browser&apos;s maker gave for it, and what you
+            chose for each channel. Only the app&apos;s server can read the address. Who wrote, the channel and the start of the
+            message go through Google, Mozilla, Apple or Microsoft, encrypted so that they can&apos;t read them. The address is
+            deleted when you turn notifications off, sign out in that browser or leave.
+          </li>
+          <li>
             <strong>Calendar:</strong> the title, start and end, project, location or link, notes and sharing of each event. If you make a
             subscribe link, a scrambled form of it (a hash) and when it was made, which can&apos;t be turned back into the link. The app does not
             connect to Google Calendar or any other calendar.

@@ -1,6 +1,7 @@
 import { generateKeyPairSync } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 import { localSettings } from "./scripts/local-settings.mts";
+import { makePushKeys } from "./tests/helpers/push-keys";
 import { WEBHOOK_SECRET } from "./tests/helpers/webhooks";
 
 const port = 3100;
@@ -20,6 +21,7 @@ function testSettings(): Record<string, string> {
     AWS_ACCESS_KEY_ID: "test-key",
     AWS_SECRET_ACCESS_KEY: "test-secret",
     CRON_SECRET: "test-cron-secret",
+    ...makePushKeys(),
     // Team emails go to the stand-in. Without a sender, the app's own emails are off.
     RESEND_API_KEY: "test-key",
     RESEND_TEST_URL: `http://localhost:${servicesPort}`,
