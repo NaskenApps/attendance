@@ -53,6 +53,7 @@ export const auditActions = {
   "meeting.edited": "Edited meeting",
   "meeting.notes_edited": "Edited discussion notes",
   "meeting.deleted": "Deleted meeting",
+  "message.deleted": "Deleted message",
 } as const;
 
 type AuditAction = keyof typeof auditActions;
@@ -155,6 +156,8 @@ export function describeChanges(action: string, beforeJson: Json, afterJson: Jso
       ...(before.status === after.status ? [] : ["Changed from cancelled to held"]),
     ];
   }
+  // The log says whose it was to delete, never what it said.
+  if (action === "message.deleted" && after) return [after.own ? "Their own message" : "Someone else's message"];
   if (action === "meeting.deleted" && before) {
     const details = `${show(before.name)} (${meetingTime(before)})`;
     return [before.status === "cancelled" ? `${details}, cancelled` : `${details}: ${before.attended} attended`];

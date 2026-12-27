@@ -13,13 +13,14 @@ export type TodoEntry = {
   days?: number;
   hideable: boolean;
 };
-export type NewsEntry = { key: string; kind: ReadKind; id: string; title: string; detail: string; by: string | null; href: string; at: string };
+/** A message has no read marker of its own: reading its channel is enough. */
+export type NewsEntry = { key: string; kind: ReadKind | "message"; id: string; title: string; detail: string; by: string | null; href: string; at: string };
 
 export type Attention = {
   todo: TodoEntry[];
   news: NewsEntry[];
   total: number;
-  counts: { reviews: number; work: number; feedback: number; inbox: number; knowledge: number; reports: number; email: number };
+  counts: { reviews: number; work: number; feedback: number; inbox: number; knowledge: number; reports: number; email: number; messages: number };
   open_panel: boolean;
   show_tips: boolean;
   morning_email: boolean;
@@ -30,7 +31,7 @@ export const noAttention: Attention = {
   todo: [],
   news: [],
   total: 0,
-  counts: { reviews: 0, work: 0, feedback: 0, inbox: 0, knowledge: 0, reports: 0, email: 0 },
+  counts: { reviews: 0, work: 0, feedback: 0, inbox: 0, knowledge: 0, reports: 0, email: 0, messages: 0 },
   open_panel: false,
   show_tips: true,
   morning_email: false,
@@ -49,6 +50,7 @@ export function unreadFor(href: string, counts: Attention["counts"], role: strin
   if (href === "/my/project") return counts.work + counts.reviews + counts.reports + counts.email;
   if (href === "/work") return counts.work;
   if (href === "/knowledge") return counts.knowledge;
+  if (href === "/messages") return counts.messages;
   if (href === "/feedback/inbox") return counts.inbox;
   // Team email lives under the project, so under Projects.
   if (href === "/projects" && role !== "employee") return counts.email;

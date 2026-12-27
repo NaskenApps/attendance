@@ -47,6 +47,7 @@ export function menuFor({ role, waiting, manages, leads, project, views = [] }: 
       [
         { href: "/", label: "Home" },
         own,
+        { href: "/messages", label: "Messages" },
         { href: "/to-dos", label: "My to-dos" },
         { href: "/time", label: "My time" },
         { href: "/knowledge", label: "Knowledge" },
@@ -57,6 +58,7 @@ export function menuFor({ role, waiting, manages, leads, project, views = [] }: 
     daily,
     [
       { href: "/projects", label: "Projects", also: ["/meetings"] },
+      { href: "/messages", label: "Messages" },
       // Approvals wait under People, for whoever can give them.
       { href: "/employees", label: "People", also: ["/managers"], waiting: role === "super_admin" || manages ? waiting : 0 },
       { href: "/reports", label: "Reports" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useState, useTransition, type ReactNode } from "react";
 import { SubmitButton } from "@/components/button";
 import { Field, FormMessage, SelectField } from "@/components/field";
 import { FormDialog, thenDone } from "@/components/form-dialog";
@@ -30,26 +30,33 @@ function useProject(projects: Askable, chosen?: string) {
 }
 
 export function NewWorkItem({ projects, primary = true }: { projects: Askable; primary?: boolean }) {
+  return <WorkItemDialog projects={projects} trigger={<Button variant={primary ? "default" : "outline"}>New work item</Button>} />;
+}
+
+type FirstValues = { title: string; details: string };
+
+/** The New work item form. A message can open it with its text filled in. */
+export function WorkItemDialog({ projects, initial, ...dialog }: { projects: Askable; initial?: FirstValues; trigger?: ReactNode; open?: boolean; onOpenChange?: (open: boolean) => void }) {
   return (
     <FormDialog
-      trigger={<Button variant={primary ? "default" : "outline"}>New work item</Button>}
+      {...dialog}
       title="Ask someone for something"
       description="They see it in Catch-up and in their own list. If it isn't done or declined by the due date, the project's managers and the owner see it as overdue."
     >
-      {(close) => <ItemForm projects={projects} onDone={close} />}
+      {(close) => <ItemForm projects={projects} initial={initial} onDone={close} />}
     </FormDialog>
   );
 }
 
-function ItemForm({ projects, onDone }: { projects: Askable; onDone: () => void }) {
+function ItemForm({ projects, initial, onDone }: { projects: Askable; initial?: FirstValues; onDone: () => void }) {
   const [state, action] = useActionState<ItemState, FormData>(thenDone(createWorkItem, onDone), {});
   const { field, project } = useProject(projects, state.values?.project_id);
   const { values, errors } = state;
   return (
     <form action={action} className="space-y-4" noValidate>
       {field}
-      <Field help="A short title saying what you need, such as Review the login page." name="title" id="work-title" label="What are you asking for?" placeholder="Review the login page" maxLength={200} defaultValue={values?.title} error={errors?.title?.[0]} />
-      <Field help="Anything that helps them do it: links, context, what done looks like." name="details" id="work-details" label="Details (optional)" multiline maxLength={4000} defaultValue={values?.details} error={errors?.details?.[0]} />
+      <Field help="A short title saying what you need, such as Review the login page." name="title" id="work-title" label="What are you asking for?" placeholder="Review the login page" maxLength={200} defaultValue={values?.title ?? initial?.title} error={errors?.title?.[0]} />
+      <Field help="Anything that helps them do it: links, context, what done looks like." name="details" id="work-details" label="Details (optional)" multiline maxLength={4000} defaultValue={values?.details ?? initial?.details} error={errors?.details?.[0]} />
       <SelectField help="The person who should do it. It waits on them in their work."
         key={project?.id}
         id="work-assignee"

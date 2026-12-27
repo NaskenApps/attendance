@@ -2,10 +2,12 @@ import { getMyToday } from "@/lib/time-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { describeToday } from "@/app/(app)/meetings/today";
+import { ChannelLink } from "@/components/channel-link";
 import { NewestFiles } from "@/components/newest-files";
 import { ProjectActivity } from "@/components/project-activity";
 import { Status } from "@/components/status";
 import { needsAttention, type AttentionItem } from "@/lib/attention";
+import { isViewOnlyGuest } from "@/lib/access";
 import { requireProjectViewer } from "@/lib/auth";
 import { addDays } from "@/lib/dates";
 import { getProjectOverview, getRegister, type ProjectOverview } from "@/lib/project-home";
@@ -25,6 +27,8 @@ export default async function ProjectOverviewPage({ params }: PageProps<"/projec
   // Each section is left out when it would be empty.
   return (
     <div className="space-y-6">
+      {/* A tech lead who only views this project isn't in its channel. */}
+      {!(await isViewOnlyGuest(project.id)) && <ChannelLink projectId={project.id} />}
       {!project.archived && (
         <section className="space-y-3">
           <h2 className="text-base font-medium">Today</h2>

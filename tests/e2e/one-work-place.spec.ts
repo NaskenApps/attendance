@@ -39,12 +39,12 @@ const sections = /^(Waiting on me|I asked|Team's open items|Blockers|Resolved|Hi
 const sectionsOf = (page: Page) => page.getByRole("heading", { level: 2, name: sections });
 const myWorkTabs = (page: Page) => page.getByRole("navigation", { name: "My work" }).getByRole("link");
 
-test("an employee's left panel has exactly five items, with My to-dos instead of My work", async ({ page, context }) => {
+test("an employee's left panel has exactly six items, with My to-dos instead of My work", async ({ page, context }) => {
   const { name, asker } = await makeTeam();
   await signInAs(context, asker);
   await page.goto("/");
   const menu = await openMenu(page);
-  await expect(menu.getByRole("link")).toHaveText(["Home", name, "My to-dos", "My time", "Knowledge"]);
+  await expect(menu.getByRole("link")).toHaveText(["Home", name, "Messages", "My to-dos", "My time", "Knowledge"]);
   await menu.getByRole("link", { name: "My to-dos" }).click();
   await expect(page).toHaveURL("/to-dos");
   await expect(page.getByRole("heading", { name: "My to-dos", level: 1 })).toBeVisible();

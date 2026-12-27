@@ -31,6 +31,20 @@ On Supabase these needed no rule, because the secret key skipped them all.
 | `report_activity` | the server records activity |
 | `github_accounts` | the server keeps usernames current |
 
+## Added for Messages
+
+`0004_messages.sql` adds no policies. `messages` and `message_reads` have Row Level Security with no policy and no permissions, so nobody reaches them directly. These functions are the only way in, and each checks access itself. All are tested in `messages` and `permissions`.
+
+| What | Who | Function |
+| --- | --- | --- |
+| Read a project's channel, see who is in it, mark it read | Whoever `private.reads_knowledge` lets in: people who work on the project, its managers and the owner. Not a tech lead who only views it | `channel_messages`, `message_changes`, `channel_people`, `mark_messages_read` |
+| Read "Everyone" | Every member | the same |
+| Write | The same people, 20 messages a minute each, and not once the project is archived | `send_message` |
+| Change a message | Its author, for 15 minutes, while they are in the channel and the project isn't archived | `edit_message` |
+| Delete a message | Its author, or whoever can manage the project (in "Everyone", the owner). The text is removed | `delete_message` |
+| Mention someone | Only people in the channel: `private.is_in_channel`, the same rule for another person | `send_message`, `edit_message` |
+| List channels and count unread messages | Everyone, for their own channels | `my_channels`, `my_attention` |
+
 ## Rules on tables
 
 Tested through the API in `tests/db/`, most of all in `permissions.test.ts`, `access.test.ts` and `sharing.test.ts`.

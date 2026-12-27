@@ -363,6 +363,21 @@ const functions: Record<string, Check | Check[]> = {
   answer_knowledge_question: [onProject, "select answer_knowledge_question(:kQuestion, 'Because')"],
   accept_knowledge_answer: [viewers, "select accept_knowledge_answer(:kAnswer)"],
   claim_knowledge_emails: [viewers, "select claim_knowledge_emails(:kPage) is not null as ok"],
+  // Messages: project A's channel is for the people on it and its managers, and "Everyone" for every member.
+  my_channels: [onProject, "select my_channels() @> jsonb_build_array(jsonb_build_object('project_id', :project)) as ok"],
+  channel_messages: [
+    [onProject, "select channel_messages(:project) is not null as ok"],
+    [members, "select channel_messages() is not null as ok"],
+  ],
+  message_changes: [onProject, "select message_changes(now(), :project) is not null as ok"],
+  channel_people: [onProject, "select channel_people(:project) is not null as ok"],
+  send_message: [
+    [onProject, "select send_message(gen_random_uuid(), 'Hello', :project) is not null as ok"],
+    [members, "select send_message(gen_random_uuid(), 'Hello') is not null as ok"],
+  ],
+  edit_message: [["employeeA"], "select edit_message(:message, 'Changed') is not null as ok"],
+  delete_message: [[...managers, "employeeA"], "select delete_message(:message) is not null as ok"],
+  mark_messages_read: [onProject, "select mark_messages_read(:message, :project) is not null as ok"],
   weekly_report_grid: [viewers, "select jsonb_array_length(weekly_report_grid(:project) -> 'projects') > 0 as ok"],
 };
 
@@ -411,6 +426,7 @@ beforeAll(async () => {
       [employeeId],
     );
   ids.report = await addReport(ids.employee);
+  ids.message = await one("insert into public.messages (id, project_id, author_id, body) values (gen_random_uuid(), $1, $2, 'Hello')", [ids.project, ids.employeeA]);
   ids.otherReport = await addReport(ids.other);
   await sql("insert into public.project_repositories (project_id, full_name) values ($1, 'example/demo')", [ids.project]);
   // Between two people who are not the employee, so the employee must not see the review or the request.

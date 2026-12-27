@@ -11,6 +11,7 @@ Managers run one or more projects. A manager has **View** or **Edit** access to 
 | **Calendar** | Your events, your projects' meetings, and **Team day**. |
 | **My time** | Your own hours, private to you, and time others chose to share with you. |
 | **Projects** | Every project you can see, and each project's tabs. |
+| **Messages** | A channel for each project you can see, and **Everyone** for the whole company. |
 | **People** | Everyone in your projects, current and former, and **Add person**. **Requests** shows a count while people wait for approval. |
 | **Reports** | **Attendance**, **Weekly reports** and **Code reviews** across your projects. |
 | **Knowledge** | Rules, best practices and how-tos. **More** has **My drafts**, **Sections** and **To review**, with a count while something waits. |
@@ -19,7 +20,7 @@ Each project has these tabs:
 
 | Tab | What it's for |
 | --- | --- |
-| **Overview** | Today, what needs attention, the last 7 days of work and the newest files. |
+| **Overview** | A link to the project's channel, today, what needs attention, the last 7 days of work and the newest files. |
 | **Meetings** | Start meetings and take attendance. |
 | **People** | Add, move and mark people as left; who hasn't connected GitHub; and, for the Owner, access and tech leads. |
 | **Work** | Work items and blockers. |
@@ -105,6 +106,12 @@ With **View** access you can see a project; with **Edit** access you can change 
 3. **History** lists every change. Filter it by person, state and period.
 4. Press **Download CSV** to keep a copy.
 5. Overdue items in your projects also show under **Escalated** on [My work](/work).
+
+## Messages in your projects
+
+1. Open [Messages](/messages) and choose the project, or press **Messages for this project** on its **Overview**. How it works is in [Getting started](/knowledge/guide/getting-started#messages).
+2. You are in the channel of every project you can see, with **View** or **Edit**.
+3. With **Edit** you can delete anyone's message in that channel: press **…** beside it, then **Delete**. The text is removed for good, and the audit log records that you did it, without the text.
 
 ## Reports and exports
 

@@ -8,6 +8,7 @@ What everyone on a project can do. Start with [Getting started](/knowledge/guide
 | --- | --- |
 | **Home** | What needs you, your next meeting, this week's report and what's waiting on you. |
 | **My project** | Shown with your project's name, straight under Home. Its tabs: **Overview**, **Work**, **Reviews**, **Weekly reports**, **Files** and **Calendar**. |
+| **Messages** | Your project's channel, and **Everyone** for the whole company. See [Messages](/knowledge/guide/getting-started#messages). |
 | **My to-dos** | Your own to-dos, and those others share with you. |
 | **My time** | Clock in and out and see your hours. Private to you. |
 | **Knowledge** | The company's rules, best practices and how-tos, and your project's own pages. |
@@ -20,7 +21,7 @@ What everyone on a project can do. Start with [Getting started](/knowledge/guide
 
 Your project's item in the left panel opens [its page](/my/project). The tabs:
 
-- **Overview**: your next meeting and this week's report, what's waiting on you and what you asked in this project, the team's latest weekly reports, the five newest files, the project's Knowledge pages. A part with nothing in it is left out.
+- **Overview**: your next meeting and this week's report, what's waiting on you and what you asked in this project, the team's latest weekly reports, the five newest files, the project's Knowledge pages, and a link to **Messages for this project**. A part with nothing in it is left out.
 - **Work**: your one place for work. In order: **Waiting on me**, **I asked**, the team's **Blockers**, **Resolved** blockers, and the **History** with filters, under **New work item** and **Raise a blocker**. In the first two, overdue items come first and are marked **Overdue**.
 - **Reviews**: pull requests waiting for your review, your requests, your last 30 days, **Request a review** and **Connect GitHub**.
 - **Weekly reports**: write, submit and look back at yours, and read the team's when your project shares them.
@@ -99,6 +100,8 @@ A work item asks someone for something and keeps track of it until it is done.
 5. Press **Send**. It shows under **I asked**, and for them under **Waiting on me**.
 6. The person assigned presses **Start**, then **Mark done**, or **Decline** with a reason. Either of you can **Add update**.
 7. An item not done by its due date goes to the project's managers.
+
+To ask about something said in your project's channel, press **…** beside the message in [Messages](/messages), then **Make a work item**. The text and a link back are filled in.
 
 ## Raise a blocker and press "I'm on it"
 

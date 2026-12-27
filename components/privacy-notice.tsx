@@ -70,6 +70,12 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             leaves, their pages and answers stay with their name.
           </li>
           <li>
+            <strong>Messages:</strong> what you write in a project&apos;s channel or in Everyone, when, who you mention or answer, and whether you
+            changed it. For each channel, the last message you have read, which nobody else can see. Everyone in the channel can read
+            your messages: the people who work on the project, its managers and the owner, and in Everyone all members. Deleting
+            a message removes its text for good, and leaves a line saying that a message was deleted.
+          </li>
+          <li>
             <strong>Calendar:</strong> the title, start and end, project, location or link, notes and sharing of each event. If you make a
             subscribe link, a scrambled form of it (a hash) and when it was made, which can&apos;t be turned back into the link. The app does not
             connect to Google Calendar or any other calendar.
@@ -84,7 +90,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             someone to another project, or changed access, employees, meetings or attendance,
             and who submitted or reopened a weekly report. Report text is not copied there. It also records when a GitHub
             account is connected or disconnected, with its username, and the address of each file link added, changed or
-            deleted. When someone adds, edits or deletes their own time by hand, it records only that something changed:
+            deleted. When a message is deleted, it records who did it and in which project, not what the message said. When someone adds, edits or deletes their own time by hand, it records only that something changed:
             never when, or on which project.
           </li>
         </ul>
@@ -247,14 +253,14 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
         <p>
           When someone leaves, a manager marks their last working day. From the day after they can no longer sign in, and
           nobody can open what they kept private. Everything else they did stays, with their name, so that project history
-          and letters about their work stay right: attendance, reports, time, pull requests, reviews, emails and files. A
+          and letters about their work stay right: attendance, reports, time, pull requests, reviews, emails, files and messages. A
           manager can write a private note about their leaving, which only the owner and managers can read. If they join
           again, they come back as the same person.
         </p>
         <p>
           The owner can choose to keep former employees&apos; records for a number of years after their last working day. When
-          that time is up, or straight away if someone asks to be erased, their name, email, phone, notes, private items and
-          time notes are removed, and they are shown as a numbered former employee. Counts, hours and dates stay. Their
+          that time is up, or straight away if someone asks to be erased, their name, email, phone, notes, private items,
+          time notes and the text of their messages are removed, and they are shown as a numbered former employee. Counts, hours and dates stay. Their
           sign-in account loses its name and email too. If discussion notes mention them, a manager has to edit those notes.
         </p>
         <p>
