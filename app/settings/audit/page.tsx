@@ -88,6 +88,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/settings/a
     if (entry.entity === "file") return String(asObject(entry.after ?? entry.before)?.title);
     // Time is private: the log keeps only that someone changed their own entry.
     if (entry.entity === "time") return "Their own time";
+    if (entry.entity === "message") return entry.related_id ? "In a project's channel" : "In Everyone";
     const recorded = asObject(entry.after)?.full_name ?? asObject(entry.before)?.full_name;
     // The project itself is shown beside it.
     if (entry.entity === "project") return String(recorded);

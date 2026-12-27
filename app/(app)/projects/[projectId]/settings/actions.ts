@@ -20,7 +20,7 @@ export async function addRepository(
   const values = readFields(formData, ["repository"]);
   const full_name = parseRepository(values.repository);
   const refuse = (message: string) => ({ values, errors: { repository: [message] } });
-  if (!full_name) return refuse("Enter it as owner/name, such as NaskenAI/attendance");
+  if (!full_name) return refuse("Enter it as owner/name, such as NaskenApps/attendance");
   const supabase = await createClient();
   const { error, status } = await supabase.from("project_repositories").insert({ project_id, full_name });
   if (error?.code === "23505") return refuse("This repository is already in the list");

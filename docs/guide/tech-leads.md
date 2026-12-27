@@ -30,6 +30,7 @@ With **Edit** access you can also:
 3. Send a message to the team from the **Email** tab.
 4. Change the project's **Settings**.
 5. Create, edit, publish and archive your project's Knowledge pages, and review suggestions for them on [To review](/knowledge/review).
+6. Delete any message in your project's channel in [Messages](/messages).
 
 ## Other projects you can view
 
@@ -38,7 +39,7 @@ The Owner can let you view other projects too. Only the Owner can give or remove
 1. In the left panel, under your project's item, choose a project marked **View only**. The same label shows beside its name.
 2. You can read its **Overview**, **Meetings**, **People**, **Reports** and **Files**, as a manager with **View** access can.
 3. Its **People** tab shows names only. You don't see their email, phone, notes or employee ID, and there is no **Email** tab.
-4. You can't change anything there: no buttons to start meetings, take attendance, reopen reports or edit people. Its **Work** tab and Knowledge pages are for its own team.
+4. You can't change anything there: no buttons to start meetings, take attendance, reopen reports or edit people. Its **Work** tab, Knowledge pages and channel in **Messages** are for its own team.
 5. This access ends by itself when you stop being a tech lead, move to another project, or leave.
 
 ## What you can't change

@@ -46,6 +46,11 @@ describe("describeChanges", () => {
   });
 });
 
+it("says whose message was deleted, and never what it said", () => {
+  expect(describeChanges("message.deleted", null, { own: true })).toEqual(["Their own message"]);
+  expect(describeChanges("message.deleted", null, { own: false })).toEqual(["Someone else's message"]);
+});
+
 describe("leaving and retention in the log", () => {
   it("says the last day, the new label and the number of years", () => {
     expect(describeChanges("employee.left", null, { last_day: "2026-11-30" })).toEqual(["Last working day: " + formatDay("2026-11-30")]);

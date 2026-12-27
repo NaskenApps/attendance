@@ -40,6 +40,10 @@ Only you can do this. Managers can't add other managers.
 5. There they see what a manager with **View** sees, with names only: no email, phone, notes, employee ID or **Email** tab. They can't change anything. This access ends by itself when they stop being a tech lead, move project or leave, and the [Audit log](/settings/audit) records it.
 6. Under **Settings**, press **Archive project** to close a project. Its records stay.
 
+## Messages
+
+You are in every project's channel, and everyone who writes there is told so. You can delete any message, and only you can delete other people's in **Everyone**. The [Audit log](/settings/audit) records each deletion, without the text. See [Messages](/knowledge/guide/getting-started#messages).
+
 ## The feedback inbox
 
 1. Open [Feedback](/feedback/inbox). The count shows new requests.

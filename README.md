@@ -265,6 +265,16 @@ Phones can add the app to the home screen, where it opens without the browser ar
 - **History** keeps every version and compares any two; restoring makes a new version. A page can be required reading for everyone or one project's people. Each edit is a **Small fix** (confirmations stay) or **Changed the rules** (everyone confirms again). **Who has read it** lists confirmations, with a CSV download. If email is set up, people get one email when a required page is published or its rules change.
 - Each page has **Questions**; publishers accept an answer and can add it to the page.
 
+## Messages
+
+- **Messages** (`/messages`) has one channel for each project and one called **Everyone**. They exist by themselves: a channel is a project (or no project), not a row of its own.
+- A project's channel is for the people who work on it, its managers and the owner. Everyone is for every member. Both use `private.reads_knowledge`, the same rule as Knowledge, on every request, so moving project or leaving ends it at once. A tech lead with only View on another project isn't in its channel. An archived project's channel can be read, and messages in it can still be deleted, but not written or changed.
+- A message is up to 4,000 characters of Markdown, without images. It can answer an earlier one and mention people in the channel, who are stored as profile ids. Its author can change it for 15 minutes and delete it at any time. Whoever can edit the project can delete any message in its channel; only the owner can in Everyone. Deleting removes the text from the database, and the audit log records it without the text. Each person can send 20 messages a minute.
+- The browser makes each message's id, so **Try again** after a lost answer finds the message that was saved and can't send it twice.
+- **Unread:** one row for each person and channel holds the last message read. The sidebar shows the count, worked out on page load. Mentions and replies are also under **New for you**.
+- **Make a work item**, on a message in a project's channel, opens the usual form with the text and a link back.
+- **Neon's compute hours:** any query keeps the free database awake, and only an open conversation asks for new messages. It asks every 5 seconds while someone is there, every 15 seconds after a minute without a key, tap, scroll or mouse movement, and stops after 3 minutes, or when the tab is hidden. It starts again at once when they come back. The rules are in `lib/message-poller.ts`; no other page has a timer for messages.
+
 ## When someone leaves
 
 - **Mark as left:** on the person's page, the owner or a manager with Edit on their project enters the last working day, which can be in the past or to come, and an optional private note. Only the owner and managers read the note. The owner marks managers as left on **Managers**.
@@ -274,7 +284,7 @@ Phones can add the app to the home screen, where it opens without the browser ar
 - **Leaver summary:** a page for each former employee, for managers, with projects and dates, roles and access, attendance per project, hours by project and month, weekly reports, pull requests, review requests, emails (subjects only) and files. **Save as PDF** prints it with nothing else on the page. **Download CSV files (zip)** gives one file for each part.
 - **People > Archived** lists former employees with their last working day.
 - **Delete** is for records added by mistake. The owner can delete only someone with no attendance, reports, time, reviews or emails. Otherwise the page explains why and offers **Mark as left**.
-- **Retention:** under **People > Archived**, the owner can choose how many years to keep former employees' records. With no number, nothing is removed. When the time is up, the daily job replaces their name, email, phone, notes, private items and time notes with "Former employee #N". Counts, hours and dates stay, so totals still add up. **Erase personal details now**, on the leaver summary, does the same straight away for someone who asks to be erased.
+- **Retention:** under **People > Archived**, the owner can choose how many years to keep former employees' records. With no number, nothing is removed. When the time is up, the daily job replaces their name, email, phone, notes, private items, time notes and the text of their messages with "Former employee #N". Counts, hours and dates stay, so totals still add up. **Erase personal details now**, on the leaver summary, does the same straight away for someone who asks to be erased.
 
 ## Project files
 
@@ -369,7 +379,7 @@ In the [Google Cloud console](https://console.cloud.google.com), create a projec
 
 ### 3. Vercel
 
-1. Choose **Add New > Project** and import `NaskenAI/attendance`. If it is not listed, give the Vercel GitHub App access to it in the NaskenAI organisation.
+1. Choose **Add New > Project** and import `NaskenApps/attendance`. If it is not listed, give the Vercel GitHub App access to it in the NaskenApps organisation.
 2. Set **Framework Preset** to **Next.js**. Keep the other build settings.
 3. Add the environment variables:
 
@@ -497,7 +507,7 @@ Add the domain in Vercel (for example `attendance.nasken.ai`) and create the DNS
 | Service | Plan | What can stop the app |
 | --- | --- | --- |
 | Vercel | Hobby | [Personal or non-commercial use only](https://vercel.com/legal/terms). Vercel may disable a Hobby deployment at its discretion, or pause an account that goes over its limits. |
-| Neon | Free | 1 GB of data, 100 compute hours and 5 GB of traffic a month. Sleeps after 5 minutes without use, so the first page after a break takes a moment longer. Keeps 6 hours of history and makes no scheduled backups. |
+| Neon | Free | 1 GB of data, 100 compute hours and 5 GB of traffic a month. When the hours run out, the whole app stops until the next billing period, so only an open conversation in [Messages](#messages) checks for news by itself. Sleeps after 5 minutes without use, so the first page after a break takes a moment longer. Keeps 6 hours of history and makes no scheduled backups. |
 
 For business use, plan on **Vercel Pro** ($20 per developer a month) and a paid Neon plan, which has scheduled backups and a longer history. Vercel's price was checked in December 2026.
 

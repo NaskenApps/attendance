@@ -891,6 +891,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"message_reads": {
+                  Row: {
+                    "channel": string,"message_id": string,"profile_id": string,"project_id": string | null,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel"?: never,"message_id": string,"profile_id": string,"project_id"?: string | null,"sent_at": string
+                  }
+                  Update: {
+                    "channel"?: never,"message_id"?: string,"profile_id"?: string,"project_id"?: string | null,"sent_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "message_reads_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "message_reads_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "message_reads_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"messages": {
+                  Row: {
+                    "author_id": string,"body": string | null,"changed_at": string,"channel": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"mentions": (string)[],"project_id": string | null,"reply_to": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id": string,"mentions"?: (string)[],"project_id"?: string | null,"reply_to"?: string | null
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"mentions"?: (string)[],"project_id"?: string | null,"reply_to"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messages_author_id_fkey"
+      columns: ["author_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "messages_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "messages_reply_to_fkey"
+      columns: ["reply_to"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"pr_reviews": {
                   Row: {
                     "github_review_id": number,"id": string,"pull_request_id": string,"reviewer_id": number | null,"reviewer_login": string,"state": string,"submitted_at": string
@@ -1461,6 +1525,12 @@ isOneToOne: false
 "change_manager_invite":
 { Args: { "p_access": Json,"p_invite_id": string }; Returns: undefined
                            },
+"channel_messages":
+{ Args: { "p_after"?: string,"p_around"?: string,"p_before"?: string,"p_latest"?: boolean,"p_project_id"?: string }; Returns: Json
+                           },
+"channel_people":
+{ Args: { "p_project_id"?: string }; Returns: Json
+                           },
 "claim_email":
 { Args: { "p_now"?: string,"p_report_id"?: string }; Returns: Json
                            },
@@ -1505,6 +1575,9 @@ isOneToOne: false
 "decide_access":
 { Args: { "p_decision": Database["public"]['Enums']["access_decision"],"p_profile_id": string }; Returns: Database["public"]['Enums']["user_role"]
                            },
+"delete_message":
+{ Args: { "p_id": string }; Returns: Json
+                           },
 "delete_time":
 { Args: { "p_entry_id": string }; Returns: undefined
                            },
@@ -1519,6 +1592,9 @@ isOneToOne: false
                            },
 "edit_knowledge_page":
 { Args: { "p_answer"?: string,"p_base"?: number,"p_body": string,"p_change": string,"p_note"?: string,"p_page_id": string,"p_title": string }; Returns: number
+                           },
+"edit_message":
+{ Args: { "p_body": string,"p_id": string }; Returns: Json
                            },
 "email_list":
 { Args: { "p_conversation_id"?: string,"p_employee_id"?: string }; Returns: Json
@@ -1631,11 +1707,17 @@ isOneToOne: false
 "mark_manager_as_left":
 { Args: { "p_last_day": string,"p_note"?: string,"p_profile_id": string }; Returns: undefined
                            },
+"mark_messages_read":
+{ Args: { "p_message_id": string,"p_project_id"?: string }; Returns: number
+                           },
 "mark_read":
 { Args: { "p_ids": (string)[],"p_kind": string }; Returns: undefined
                            },
 "meeting_checklist":
 { Args: { "p_meeting_id": string }; Returns: Json
+                           },
+"message_changes":
+{ Args: { "p_project_id"?: string,"p_since": string }; Returns: Json
                            },
 "morning_summaries":
 { Args: { "p_github"?: boolean,"p_now"?: string }; Returns: {
@@ -1659,6 +1741,9 @@ isOneToOne: false
                            },
 "my_attention":
 { Args: { "p_github"?: boolean }; Returns: Json
+                           },
+"my_channels":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_clock":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1864,6 +1949,9 @@ isOneToOne: false
                            },
 "send_feedback":
 { Args: { "p_app_version": string,"p_browser": string,"p_details": string,"p_impact": string,"p_kind": string,"p_page": string,"p_screenshot"?: string,"p_time_zone": string,"p_title": string }; Returns: string
+                           },
+"send_message":
+{ Args: { "p_body": string,"p_id": string,"p_project_id"?: string,"p_reply_to"?: string }; Returns: Json
                            },
 "set_attended":
 { Args: { "p_attended": boolean,"p_employee_id": string,"p_meeting_id": string }; Returns: undefined

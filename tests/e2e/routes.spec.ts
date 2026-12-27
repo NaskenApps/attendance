@@ -50,6 +50,10 @@ const routes: Record<string, (s: Showcase) => string> = {
   "/managers/requests": () => "/managers/requests",
   "/meetings/[meetingId]": (s) => `/meetings/${s.meeting}`,
   "/meetings/[meetingId]/attendance": (s) => `/meetings/${s.meeting}/attendance`,
+  // Newer than the baseline: added to it by hand, open to every member.
+  "/messages": () => "/messages",
+  "/messages/everyone": () => "/messages/everyone",
+  "/messages/[channel]": (s) => `/messages/${s.project}`,
   "/my/attendance": () => "/my/attendance",
   "/my/project/files": () => "/my/project/files",
   "/my/reports": () => "/my/reports",

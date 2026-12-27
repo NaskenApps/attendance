@@ -157,6 +157,9 @@ describe("the private helpers behind the counts", () => {
     const helpers = [
       "private.zone_of(uuid)", "private.my_attention_settings()", "private.can_see_item(text, uuid)", "private.last_change(text, uuid, uuid)",
       "private.is_unread(text, uuid, timestamptz)", "private.attention_todo(boolean)", "private.attention_news(timestamptz)", "private.attention_counts(timestamptz)",
+      "private.message_news()", "private.my_channels()", "private.is_in_channel(uuid, uuid)", "private.read_up_to(uuid, uuid)", "private.unread_messages(uuid)",
+      "private.message_text(public.messages)", "private.message_json(public.messages)", "private.mentions_in(text, uuid, uuid[])",
+      "private.check_channel(uuid)", "private.can_moderate(uuid)",
     ];
     const rows = await sql<{ helper: string; signed_in: boolean; signed_out: boolean }>(
       "select h as helper, has_function_privilege('authenticated', h, 'execute') as signed_in, has_function_privilege('anon', h, 'execute') as signed_out from unnest($1::text[]) h",

@@ -835,6 +835,72 @@
       "at": "/meetings/:id/attendance"
     }
   },
+  "/messages": {
+    "signedOut": {
+      "reached": false,
+      "at": "/sign-in"
+    },
+    "employee": {
+      "reached": true,
+      "at": "/messages"
+    },
+    "lead": {
+      "reached": true,
+      "at": "/messages"
+    },
+    "manager": {
+      "reached": true,
+      "at": "/messages"
+    },
+    "owner": {
+      "reached": true,
+      "at": "/messages"
+    }
+  },
+  "/messages/everyone": {
+    "signedOut": {
+      "reached": false,
+      "at": "/sign-in"
+    },
+    "employee": {
+      "reached": true,
+      "at": "/messages/everyone"
+    },
+    "lead": {
+      "reached": true,
+      "at": "/messages/everyone"
+    },
+    "manager": {
+      "reached": true,
+      "at": "/messages/everyone"
+    },
+    "owner": {
+      "reached": true,
+      "at": "/messages/everyone"
+    }
+  },
+  "/messages/[channel]": {
+    "signedOut": {
+      "reached": false,
+      "at": "/sign-in"
+    },
+    "employee": {
+      "reached": true,
+      "at": "/messages/:id"
+    },
+    "lead": {
+      "reached": true,
+      "at": "/messages/:id"
+    },
+    "manager": {
+      "reached": true,
+      "at": "/messages/:id"
+    },
+    "owner": {
+      "reached": true,
+      "at": "/messages/:id"
+    }
+  },
   "/my/attendance": {
     "signedOut": {
       "reached": false,

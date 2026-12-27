@@ -36,6 +36,7 @@ export function ownGuide(viewer: GuideViewer): GuideSlug {
 /** The guide section each page's "?" button opens, by page. Tested to point at real headings. */
 export const howTo = {
   home: "/knowledge/guide/getting-started#home",
+  messages: "/knowledge/guide/getting-started#messages",
   work: "/knowledge/guide/employees#create-a-work-item-and-assign-it",
   calendar: "/knowledge/guide/employees#to-dos-team-day-and-calendar-sharing",
   toDos: "/knowledge/guide/employees#to-dos-team-day-and-calendar-sharing",

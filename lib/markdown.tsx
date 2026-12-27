@@ -12,6 +12,11 @@ type Options = {
   images?: Record<string, string>;
   /** Paths on this site open in the same tab, as in the guide. Pages written by people open everything in a new tab. */
   sameTab?: boolean;
+  /**
+   * For a message: names for each mention, written as <@profile id>. It also keeps single line breaks, makes a bare
+   * web address a link, and shows a heading as a bold line, because a page can hold many messages.
+   */
+  mentions?: Record<string, string>;
 };
 
 export function slug(text: string) {
@@ -30,6 +35,11 @@ export function safeHref(href: string) {
   return null;
 }
 
+const mentionPattern = /<@([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})>/;
+const messagePatterns = [
+  ["mention", mentionPattern],
+  ["address", /https?:\/\/[^\s<>]*[^\s<>.,;:!?)'"\]*_`]/],
+] as const;
 const inlinePatterns = [
   ["code", /`([^`]+)`/],
   ["image", /!\[([^\]]*)\]\(([^)\s]+)\)/],
@@ -40,13 +50,17 @@ const inlinePatterns = [
   ["em", /(?<![A-Za-z0-9])_([^_\s][^_]*)_(?![A-Za-z0-9])/],
 ] as const;
 
+/** Names in place of ids, where the text is shown as it is. */
+const plain = (text: string, { mentions }: Options) =>
+  mentions ? text.replace(new RegExp(mentionPattern, "g"), (_, id: string) => `@${mentions[id] ?? "someone"}`) : text;
+
 function inline(text: string, options: Options, key = "i"): ReactNode[] {
   const out: ReactNode[] = [];
   let rest = text;
   let index = 0;
   while (rest) {
-    let best: { kind: (typeof inlinePatterns)[number][0]; match: RegExpExecArray } | null = null;
-    for (const [kind, pattern] of inlinePatterns) {
+    let best: { kind: (typeof inlinePatterns | typeof messagePatterns)[number][0]; match: RegExpExecArray } | null = null;
+    for (const [kind, pattern] of options.mentions ? [...inlinePatterns, ...messagePatterns] : inlinePatterns) {
       const match = pattern.exec(rest);
       if (match && (!best || match.index < best.match.index)) best = { kind, match };
     }
@@ -57,7 +71,10 @@ function inline(text: string, options: Options, key = "i"): ReactNode[] {
     const { kind, match } = best;
     if (match.index > 0) out.push(rest.slice(0, match.index));
     const k = `${key}-${index++}`;
-    if (kind === "code") out.push(<code key={k}>{match[1]}</code>);
+    if (kind === "code") out.push(<code key={k}>{plain(match[1], options)}</code>);
+    // The name is text of its own, so nothing in it is read as Markdown.
+    else if (kind === "mention") out.push(<span key={k} className="font-medium text-primary">{plain(match[0], options)}</span>);
+    else if (kind === "address") out.push(<a key={k} className="link" href={match[0]} target="_blank" rel="noreferrer">{match[0]}</a>);
     else if (kind === "strong") out.push(<strong key={k}>{inline(match[1], options, k)}</strong>);
     else if (kind === "em") out.push(<em key={k}>{inline(match[1], options, k)}</em>);
     else if (kind === "image") {
@@ -104,7 +121,7 @@ function blocks(lines: string[], options: Options, key: string): ReactNode[] {
       at += 1;
       out.push(
         <pre key={k} className="overflow-x-auto rounded-md border bg-card p-3 text-xs">
-          <code>{code.join("\n")}</code>
+          <code>{plain(code.join("\n"), options)}</code>
         </pre>,
       );
       continue;
@@ -112,7 +129,8 @@ function blocks(lines: string[], options: Options, key: string): ReactNode[] {
     const heading = line.match(/^(#{1,4})\s+(.*?)\s*#*$/);
     if (heading) {
       const Tag = (["h2", "h3", "h4", "h5"] as const)[heading[1].length - 1];
-      out.push(
+      if (options.mentions) out.push(<p key={k} className="font-medium">{inline(heading[2], options, k)}</p>);
+      else out.push(
         <Tag key={k} id={slug(heading[2])} className="scroll-mt-4 font-medium">
           {inline(heading[2], options, k)}
         </Tag>,
@@ -206,13 +224,13 @@ function blocks(lines: string[], options: Options, key: string): ReactNode[] {
     ) {
       paragraph.push(lines[at++].trim());
     }
-    out.push(<p key={k}>{inline(paragraph.join(" "), options, k)}</p>);
+    out.push(options.mentions ? <p key={k} className="whitespace-pre-line">{inline(paragraph.join("\n"), options, k)}</p> : <p key={k}>{inline(paragraph.join(" "), options, k)}</p>);
   }
   return out;
 }
 
-export function Markdown({ source, images, sameTab }: { source: string } & Options) {
-  return <div className="markdown space-y-3 break-words">{blocks(source.replace(/\r\n?/g, "\n").split("\n"), { images, sameTab }, "b")}</div>;
+export function Markdown({ source, images, sameTab, mentions }: { source: string } & Options) {
+  return <div className="markdown space-y-3 break-words">{blocks(source.replace(/\r\n?/g, "\n").split("\n"), { images, sameTab, mentions }, "b")}</div>;
 }
 
 /** The private images a page uses, to sign before showing it. */

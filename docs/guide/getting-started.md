@@ -8,6 +8,7 @@ This page is for everyone. The examples use made-up people and projects, such as
 | --- | --- |
 | **Home** | Where the app opens: what needs you, today, and what changed since you last looked. |
 | **My project** | Employees only, shown with your project's name: your project's overview, work, reviews, weekly reports, files and calendar, as tabs. Its **Work** tab is an employee's one place for work. |
+| **Messages** | A channel for each of your projects, and one for everyone. |
 | **My to-dos** | Employees only: your own to-dos, and those others share with you. |
 | **My work** | Managers and the Owner: work across their projects, blockers in all of them, and their to-dos. |
 | **Calendar** | Your events, your projects' meetings, and **Team day** for everyone's day side by side. For employees it is a tab of their project. |
@@ -37,7 +38,7 @@ If you see **Access not approved**, ask your manager. If you see **Access ended*
 
 The left panel lists the parts of the app you can use. On a phone, press **Open menu** to see it.
 
-1. **Home** and **My time** are there for everyone.
+1. **Home**, **Messages** and **My time** are there for everyone.
 2. The others depend on your role. An employee has their project, under its own name, with Work, Reviews, Weekly reports and Calendar as its tabs, then **My to-dos**. Managers have **My work**, **Calendar**, **Projects**, **People** and **Reports**.
 3. At the bottom, **Help** opens this guide, and **Send feedback** sends a bug report or an idea to the Owner.
 4. Your name opens the account menu: **Settings** and **Sign out**.
@@ -50,6 +51,21 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 1. **Needs you** lists what you haven't done yet, the same list as **To do** under the bell.
 2. **Today** shows today's meetings. Employees see their next meeting, this week's report and what's waiting on them. At the very bottom, one quiet line gives an employee's attendance this month, with **History**.
 3. **Since you last looked** lists what happened to work items and blockers, grouped by day. Press **Mark as caught up** when you've read it, and next time you see only what's new.
+
+## Messages
+
+[Messages](/messages) is where people write to each other. Each project has a channel, and **Everyone** is for the whole company. They are there by themselves: nobody has to make one.
+
+1. Choose a channel on the left. It opens at the first message you haven't read. On a phone, press **Messages** above the channel's name to go back to the list.
+2. Write at the bottom and press Enter to send. Shift and Enter together start a new line.
+3. Type @ and a name to mention someone in the channel. Mentions of you and replies to you show under **New for you** in the bell. Other messages only add to the number beside **Messages**.
+4. Press **…** beside a message to **Reply** to it. In a project's channel, **Make a work item** opens the usual form with the text filled in.
+5. You can **Edit** your own message for 15 minutes, and **Delete** it at any time. Deleting removes the text for good, and the others see **Message deleted**. Managers with **Edit** access can delete any message in their project's channel, and the Owner in **Everyone**.
+6. If a message says **Not sent**, press **Try again**. It is never sent twice.
+
+Everyone in a channel can read it, including the project's managers and the Owner. If you move to another project or leave, you stop seeing the old channel at once. An archived project's channel can be read, but nobody can write in it.
+
+New messages come in by themselves while you use the page. After 3 minutes without typing, scrolling or moving the mouse, the page stops checking until you do.
 
 ## Needs your attention
 

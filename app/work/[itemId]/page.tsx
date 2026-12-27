@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { LinkedText } from "@/components/linked-text";
 import { PageHeader } from "@/components/page-header";
 import { Status } from "@/components/status";
 import { ToastFromAddress } from "@/components/toast-from-address";
@@ -41,7 +42,7 @@ export default async function WorkItemPage({ params, searchParams }: PageProps<"
         description={`${item.creator} asked ${item.assignee} in ${item.project}. Due ${formatDay(item.due_on)}.`}
       />
       <Status tone={status.tone}>{status.label}</Status>
-      {item.details && <p className="break-words whitespace-pre-line">{item.details}</p>}
+      {item.details && <p className="break-words whitespace-pre-line"><LinkedText text={item.details} /></p>}
       {item.decline_reason && <p className="break-words whitespace-pre-line">Declined because: {item.decline_reason}</p>}
       {item.blocker_id && (
         <p>

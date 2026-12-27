@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ItemTable } from "@/app/work/work-tables";
 import { AttendanceLine } from "@/components/attendance-line";
 import { ButtonLink } from "@/components/button-link";
+import { ChannelLink } from "@/components/channel-link";
 import { ListPart } from "@/components/list-part";
 import { NewestFiles } from "@/components/newest-files";
 import { Status } from "@/components/status";
@@ -50,6 +51,7 @@ export async function MyProjectHome() {
           <MyReport week={weeks[0]} />
         </Part>
       </dl>
+      <ChannelLink projectId={account.project_id} />
       {waiting.length > 0 && (
         <ListPart title={`Waiting on me (${waiting.length})`}>
           <ItemTable caption="Waiting on me" items={waiting} show="creator" unread={unread} />
