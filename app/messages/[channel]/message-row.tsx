@@ -12,8 +12,12 @@ import { EDIT_MINUTES, withNames, type Message } from "@/lib/messages";
 type Shown = Pick<Message, "id" | "author" | "body" | "mentions" | "reply" | "at" | "edited">;
 
 /** Who and when, the quoted message, the text, and whatever is under it. A message straight after another by the same person has no name of its own. */
-export function MessageBody({ message, compact, timeZone, onOpenReply, children, footer }: {
+export function MessageBody({ message, channel, me, compact, timeZone, onOpenReply, children, footer }: {
   message: Shown;
+  /** Where it was sent, for a list with several channels. Its day is then with the time. */
+  channel?: string;
+  /** The viewer, whose own mention stands out. */
+  me?: string;
   compact: boolean;
   timeZone: string;
   onOpenReply?: (id: string) => void;
@@ -23,13 +27,15 @@ export function MessageBody({ message, compact, timeZone, onOpenReply, children,
 }) {
   const { author, body, reply, mentions, edited, at } = message;
   // "26 Dec 2026, 9:30 am": the day is above the messages of that day.
-  const time = formatMoment(at, timeZone).split(", ").at(-1);
+  const moment = formatMoment(at, timeZone);
+  const time = channel ? moment : moment.split(", ").at(-1);
   return (
     <div className="flex min-w-0 flex-1 gap-2">
       <div className="w-7 shrink-0 pt-0.5">{!compact && <PersonAvatar name={author} />}</div>
       <div className="min-w-0 flex-1">
         <p className={compact ? "sr-only" : "flex flex-wrap items-baseline gap-x-2"}>
           <span className="font-medium break-words">{author}</span>
+          {channel && <span className="text-xs break-words text-muted-foreground">in {channel}</span>}
           <time dateTime={at} className="text-xs text-muted-foreground">
             {time}
           </time>
@@ -45,11 +51,20 @@ export function MessageBody({ message, compact, timeZone, onOpenReply, children,
             <span className="line-clamp-2 break-words">{reply.text ?? "Message deleted"}</span>
           </button>
         )}
-        {children ?? (body === null ? <p className="text-muted-foreground italic">Message deleted</p> : <Markdown source={body} mentions={mentions} />)}
+        {children ?? (body === null ? <p className="text-muted-foreground italic">Message deleted</p> : <Markdown source={body} mentions={mentions} me={me} />)}
         {edited && body !== null && !children && <span className="text-xs text-muted-foreground">edited</span>}
         {footer}
       </div>
     </div>
+  );
+}
+
+/** Said beside every box that writes to a channel. */
+export function WhoReads({ id }: { id: string }) {
+  return (
+    <p id={id} className="text-xs text-muted-foreground">
+      Everyone in this channel can read this, including its managers and the Owner.
+    </p>
   );
 }
 

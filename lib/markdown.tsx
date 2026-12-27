@@ -17,6 +17,8 @@ type Options = {
    * web address a link, and shows a heading as a bold line, because a page can hold many messages.
    */
   mentions?: Record<string, string>;
+  /** The viewer's profile id, to make a mention of them stand out from the others. */
+  me?: string;
 };
 
 export function slug(text: string) {
@@ -73,6 +75,8 @@ function inline(text: string, options: Options, key = "i"): ReactNode[] {
     const k = `${key}-${index++}`;
     if (kind === "code") out.push(<code key={k}>{plain(match[1], options)}</code>);
     // The name is text of its own, so nothing in it is read as Markdown.
+    // A filled box, so it also differs without colour. <mark> says so to a screen reader that announces it.
+    else if (kind === "mention" && match[1] === options.me) out.push(<mark key={k} className="rounded-md bg-primary box-decoration-clone px-1 font-medium text-primary-foreground">{plain(match[0], options)}</mark>);
     else if (kind === "mention") out.push(<span key={k} className="font-medium text-primary">{plain(match[0], options)}</span>);
     else if (kind === "address") out.push(<a key={k} className="link" href={match[0]} target="_blank" rel="noreferrer">{match[0]}</a>);
     else if (kind === "strong") out.push(<strong key={k}>{inline(match[1], options, k)}</strong>);
@@ -229,8 +233,8 @@ function blocks(lines: string[], options: Options, key: string): ReactNode[] {
   return out;
 }
 
-export function Markdown({ source, images, sameTab, mentions }: { source: string } & Options) {
-  return <div className="markdown space-y-3 break-words">{blocks(source.replace(/\r\n?/g, "\n").split("\n"), { images, sameTab, mentions }, "b")}</div>;
+export function Markdown({ source, ...options }: { source: string } & Options) {
+  return <div className="markdown space-y-3 break-words">{blocks(source.replace(/\r\n?/g, "\n").split("\n"), options, "b")}</div>;
 }
 
 /** The private images a page uses, to sign before showing it. */

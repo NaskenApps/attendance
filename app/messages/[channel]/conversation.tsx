@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { notifyProblem } from "@/components/ui/sonner";
 import { formatWeekday, todayIn } from "@/lib/dates";
 import { createPoller, type Poller } from "@/lib/message-poller";
-import { channelPath, isAfter, merge, withNames, workItemFrom, type Changes, type ChannelPerson, type Conversation, type Message } from "@/lib/messages";
+import { channelPath, isAfter, merge, whyNotSent, withNames, workItemFrom, type Changes, type ChannelPerson, type Conversation, type Message } from "@/lib/messages";
 import { ReplyError, send } from "@/lib/send";
 import { Composer } from "./composer";
-import { MessageBody, MessageMenu } from "./message-row";
+import { MessageBody, MessageMenu, WhoReads } from "./message-row";
 
 /** Mine, shown before the server has it. Its id is made here, so trying again can't send it twice. */
 type Unsent = { id: string; body: string; reply: Message["reply"]; at: string; problem?: string };
@@ -198,7 +198,7 @@ export function ConversationView({ initial, people, askable, timeZone, target }:
         if (error instanceof ReplyError && error.status === 403) return leave();
         const status = error instanceof ReplyError ? error.status : 0;
         if (status === 409) setArchived(true);
-        const problem = status === 429 ? "You sent 20 messages in a minute. Wait a little." : status === 409 ? "This project is archived." : "";
+        const problem = whyNotSent[status] ?? "";
         setUnsent((list) => list.map((one) => (one.id === message.id ? { ...one, problem } : one)));
       }
     });
@@ -322,14 +322,14 @@ export function ConversationView({ initial, people, askable, timeZone, target }:
                     data-message={message.id}
                     className={`group flex gap-1 rounded-md px-1 ${compact ? "" : "mt-2"} ${message.id === marked ? "bg-accent outline outline-border" : ""}`}
                   >
-                    <MessageBody message={message} compact={compact} timeZone={timeZone} onOpenReply={goTo}>
+                    <MessageBody message={message} me={me} compact={compact} timeZone={timeZone} onOpenReply={goTo}>
                       {editing === message.id && message.body !== null ? (
                         <Composer
                           id="change-message"
                           label="Change your message"
                           autoFocus
                           people={mentioned(message)}
-                          initial={withNames(message.body, Object.fromEntries(mentioned(message).map((person) => [person.id, person.name])))}
+                          initial={message.body}
                           onCancel={() => setEditing(null)}
                           onSubmit={async (body) => {
                             const { error } = await change(message, body);
@@ -402,9 +402,7 @@ export function ConversationView({ initial, people, askable, timeZone, target }:
                 <IconButton icon={X} label="Don't answer this message" onClick={() => setReplyTo(null)} />
               </div>
             )}
-            <p id="message-box-help" className="text-xs text-muted-foreground">
-              Everyone in this channel can read this, including its managers and the Owner.
-            </p>
+            <WhoReads id="message-box-help" />
             <Composer id="message-box" label={`Message to ${name}`} people={people} onSubmit={write} />
           </>
         )}

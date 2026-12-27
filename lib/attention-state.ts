@@ -20,7 +20,7 @@ export type Attention = {
   todo: TodoEntry[];
   news: NewsEntry[];
   total: number;
-  counts: { reviews: number; work: number; feedback: number; inbox: number; knowledge: number; reports: number; email: number; messages: number };
+  counts: { reviews: number; work: number; feedback: number; inbox: number; knowledge: number; reports: number; email: number; messages: number; mentions: number };
   open_panel: boolean;
   show_tips: boolean;
   morning_email: boolean;
@@ -31,7 +31,7 @@ export const noAttention: Attention = {
   todo: [],
   news: [],
   total: 0,
-  counts: { reviews: 0, work: 0, feedback: 0, inbox: 0, knowledge: 0, reports: 0, email: 0, messages: 0 },
+  counts: { reviews: 0, work: 0, feedback: 0, inbox: 0, knowledge: 0, reports: 0, email: 0, messages: 0, mentions: 0 },
   open_panel: false,
   show_tips: true,
   morning_email: false,

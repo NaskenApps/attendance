@@ -58,7 +58,7 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 
 1. Choose a channel on the left. It opens at the first message you haven't read. On a phone, press **Messages** above the channel's name to go back to the list.
 2. Write at the bottom and press Enter to send. Shift and Enter together start a new line.
-3. Type @ and a name to mention someone in the channel. Mentions of you and replies to you show under **New for you** in the bell. Other messages only add to the number beside **Messages**.
+3. Type @ and a name to mention someone in the channel. Choose them from the list, or type the full name, the first name or any one word of the name. If it fits several people, the app asks **Who do you mean** before it sends. Mentions of you wait in [Mentions](/messages/mentions), and replies to you show under **New for you** in the bell. Other messages only add to the number beside **Messages**.
 4. Press **…** beside a message to **Reply** to it. In a project's channel, **Make a work item** opens the usual form with the text filled in.
 5. You can **Edit** your own message for 15 minutes, and **Delete** it at any time. Deleting removes the text for good, and the others see **Message deleted**. Managers with **Edit** access can delete any message in their project's channel, and the Owner in **Everyone**.
 6. If a message says **Not sent**, press **Try again**. It is never sent twice.
@@ -66,6 +66,19 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 Everyone in a channel can read it, including the project's managers and the Owner. If you move to another project or leave, you stop seeing the old channel at once. An archived project's channel can be read, but nobody can write in it.
 
 New messages come in by themselves while you use the page. After 3 minutes without typing, scrolling or moving the mouse, the page stops checking until you do.
+
+## Mentions
+
+[Mentions](/messages/mentions) keeps every message that mentions you until you've dealt with it, even after you've read it. It is the first entry in the list in **Messages**, with the number still waiting.
+
+1. **Waiting** shows them with the longest waiting first. Press **Reply** to answer without leaving the page. Everyone in that channel can read your reply.
+2. Press **Done** if a message needs no answer. **Undo** brings it back.
+3. **Open in channel** shows the message where it was written, with what was said around it.
+4. **Done** shows the ones you answered or marked, the newest first. Press **Move back to Waiting** if you aren't finished with one after all. Then only a new reply, or **Done**, takes it off the list again.
+
+Answering in the channel counts too, if you use **Reply** on that message. If a message is deleted, no longer mentions you, or you leave the channel, it goes from the list. Mentions in an archived project are under **Done**, because nobody can write there any more.
+
+Only you see this list and what you marked. Nothing you do on this page, or by opening it, marks a channel as read.
 
 ## Notifications for Messages
 
@@ -86,8 +99,8 @@ If the page says that notifications are blocked, allow them for this site in the
 The bell at the top of every page shows how many things need you. The same number is in the browser tab's title.
 
 1. Press the bell to open **Needs your attention**. It also opens by itself once after you sign in, when something is waiting.
-2. **To do** lists what you haven't done yet: reviews waiting for you, work items assigned to you (overdue ones first, in red), your weekly report, required pages to read, connecting GitHub, and blockers you're on. Managers also see people waiting for approval, escalated items, suggestions to review and people who haven't connected GitHub. An entry leaves only when it's done.
-3. Press **Hide until tomorrow** to put an entry away for the day. Overdue items and required reading can't be hidden.
+2. **To do** lists what you haven't done yet: reviews waiting for you, work items assigned to you (overdue ones first, in red), your weekly report, mentions to answer, required pages to read, connecting GitHub, and blockers you're on. Managers also see people waiting for approval, escalated items, suggestions to review and people who haven't connected GitHub. An entry leaves only when it's done.
+3. Press **Hide until tomorrow** to put an entry away for the day. Overdue items, mentions and required reading can't be hidden.
 4. **New for you** lists what happened since you last looked, such as a new request, a reply or a decision. Open an entry to clear it.
 5. Anything new to you is **bold**, with a small dot, in every list until you open it. Press **Mark all as read** to clear a whole list.
 6. A number next to a menu item counts what's new there.

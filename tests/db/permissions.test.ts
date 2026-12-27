@@ -386,6 +386,9 @@ const functions: Record<string, Check | Check[]> = {
     [members, "select set_message_choice('all')"],
   ],
   mark_messages_read: [onProject, "select mark_messages_read(:message, :project) is not null as ok"],
+  // One's own only: :mention mentions employee A.
+  my_mentions: [members, "select my_mentions() is not null as ok"],
+  mark_mention: [["employeeA"], "select mark_mention(:mention, true)"],
   weekly_report_grid: [viewers, "select jsonb_array_length(weekly_report_grid(:project) -> 'projects') > 0 as ok"],
 };
 
@@ -435,6 +438,7 @@ beforeAll(async () => {
     );
   ids.report = await addReport(ids.employee);
   ids.message = await one("insert into public.messages (id, project_id, author_id, body) values (gen_random_uuid(), $1, $2, 'Hello')", [ids.project, ids.employeeA]);
+  ids.mention = await one("insert into public.messages (id, project_id, author_id, body, mentions) values (gen_random_uuid(), $1, $2, 'Hello', array[$3::uuid])", [ids.project, ids.viewLeadA, ids.employeeA]);
   ids.otherReport = await addReport(ids.other);
   await sql("insert into public.project_repositories (project_id, full_name) values ($1, 'example/demo')", [ids.project]);
   // Between two people who are not the employee, so the employee must not see the review or the request.

@@ -136,6 +136,8 @@ describe("the morning summary", () => {
   it("goes only to people with something to do, in their local morning, once a day", async () => {
     await rpc("ravi", "save_attention_settings", { p_show_tips: true, p_morning_email: true });
     await rpc("omar", "save_attention_settings", { p_show_tips: true, p_morning_email: true });
+    // On some weekdays a new week's report is already due, and that would be something to do.
+    await sql("update public.projects set weekly_reports = false where id = $1", [beta]);
     await sql("update public.attention_settings set morning_sent_on = null where profile_id = any($1::uuid[])", [[who.ravi, who.omar]]);
     const run = async (at: string) =>
       (await sql<{ profile_id: string }>("select profile_id from public.morning_summaries(false, $1::timestamptz)", [at])).map(({ profile_id }) => profile_id);
@@ -159,7 +161,7 @@ describe("the private helpers behind the counts", () => {
       "private.is_unread(text, uuid, timestamptz)", "private.attention_todo(boolean)", "private.attention_news(timestamptz)", "private.attention_counts(timestamptz)",
       "private.message_news()", "private.my_channels()", "private.is_in_channel(uuid, uuid)", "private.read_up_to(uuid, uuid)", "private.unread_messages(uuid)",
       "private.message_text(public.messages)", "private.message_json(public.messages)", "private.mentions_in(text, uuid, uuid[])",
-      "private.check_channel(uuid)", "private.can_moderate(uuid)",
+      "private.check_channel(uuid)", "private.can_moderate(uuid)", "private.my_mentions()",
     ];
     const rows = await sql<{ helper: string; signed_in: boolean; signed_out: boolean }>(
       "select h as helper, has_function_privilege('authenticated', h, 'execute') as signed_in, has_function_privilege('anon', h, 'execute') as signed_out from unnest($1::text[]) h",
