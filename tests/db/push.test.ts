@@ -1,5 +1,5 @@
-import { randomUUID } from "node:crypto";
-import { sendNotification } from "web-push";
+import { randomBytes, randomUUID } from "node:crypto";
+import { generateRequestDetails, sendNotification } from "web-push";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { addDays, todayIn } from "@/lib/dates";
 import { pushMessage } from "@/lib/push";
@@ -7,11 +7,13 @@ import { makePushKeys } from "../helpers/push-keys";
 import { addEmployeeRow, addProjectRow, giveAccess } from "../helpers/project-data";
 import { apiClient, createAuthUser, createUserWithRole, db, ensureSuperAdmin, sql, stack, uniqueEmail } from "../helpers/database";
 
-vi.mock("web-push", () => ({ sendNotification: vi.fn(async () => ({ statusCode: 201 })) }));
+// Everything but the sending itself is the real library.
+vi.mock("web-push", async (original) => ({ ...(await original<typeof import("web-push")>()), sendNotification: vi.fn(async () => ({ statusCode: 201 })) }));
 
 const today = todayIn("Asia/Kolkata");
-const p256dh = `B${"a".repeat(86)}`;
-const auth = "b".repeat(22);
+// Real keys, as a browser makes them, so that the library can encrypt with them.
+const p256dh = makePushKeys().VAPID_PUBLIC_KEY;
+const auth = randomBytes(16).toString("base64url");
 let project: string;
 let other: string;
 let owner: string;
@@ -87,6 +89,12 @@ describe("who is notified", () => {
     expect(news.body).toHaveLength(100);
     expect(news.body.startsWith("@Asha Example @Sam Example long long")).toBe(true);
     expect(options?.topic).toBe(project.replaceAll("-", ""));
+    // The library accepts all of it: it checks, encrypts and signs, and only doesn't send.
+    const [to] = vi.mocked(sendNotification).mock.calls[0];
+    const request = generateRequestDetails(to, payload as string, options);
+    expect(request).toMatchObject({ method: "POST", endpoint: ashas.endpoint, headers: { TTL: 86_400, Topic: options?.topic } });
+    expect(String(request.headers.Authorization)).toMatch(/^vapid t=/);
+    expect(request.body.toString()).not.toContain("Asha");
 
     const question = await send(ravi.id, project, "Who has the key?");
     await notified(question);

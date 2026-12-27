@@ -47,6 +47,10 @@ test("notifications are asked for only by pressing the button, chosen for each c
     };
   }, endpoint);
   const saved = () => sql("select 1 from public.push_subscriptions where endpoint = $1 and profile_id = $2", [endpoint, asha]);
+  // Signed out, the service worker is still the script and not the sign-in page, or the browser would drop it.
+  const script = await page.request.get("/sw.js", { maxRedirects: 0 });
+  expect(script.status()).toBe(200);
+  expect(script.headers()).toMatchObject({ "content-type": expect.stringContaining("javascript"), "cache-control": "no-cache" });
   const asked = () => page.evaluate(() => (window as unknown as { asked: number }).asked);
 
   await signInAs(context, asha);

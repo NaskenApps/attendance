@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { pushKeys } from "@/lib/push";
+import { NotificationPanel } from "@/app/messages/notification-panel";
+import { getPush, pushKeys } from "@/lib/push";
 import { makePushKeys } from "../helpers/push-keys";
 
 const root = path.join(__dirname, "..", "..");
@@ -12,7 +13,7 @@ describe("the keys", () => {
   afterEach(() => vi.unstubAllEnvs());
   const set = (values: Record<string, string>) => Object.entries(values).forEach(([name, value]) => vi.stubEnv(name, value));
 
-  it("count only when all three are there and look like keys", () => {
+  it("count only when all three are there and look like keys, and without them there is no button", async () => {
     const keys = makePushKeys();
     set(keys);
     expect(pushKeys()).toEqual({ publicKey: keys.VAPID_PUBLIC_KEY, privateKey: keys.VAPID_PRIVATE_KEY, subject: keys.VAPID_SUBJECT });
@@ -20,6 +21,8 @@ describe("the keys", () => {
       for (const bad of ["", "nonsense"]) {
         set({ ...keys, [name]: bad });
         expect(pushKeys(), `${name}=${bad}`).toBeNull();
+        expect(await getPush()).toBeNull();
+        expect(await NotificationPanel({})).toBeNull();
       }
     }
   });
