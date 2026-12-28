@@ -71,9 +71,16 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
           </li>
           <li>
             <strong>Messages:</strong> what you write in a project&apos;s channel or in Everyone, when, who you mention or answer, and whether you
-            changed it. For each channel, the last message you have read, which nobody else can see. Everyone in the channel can read
+            changed it. For each channel, the last message you have read, which nobody else can see. For
+            messages that mention you, which ones you marked as done or moved back to waiting, and when; only you see that. Everyone in the channel can read
             your messages: the people who work on the project, its managers and the owner, and in Everyone all members. Deleting
             a message removes its text for good, and leaves a line saying that a message was deleted.
+          </li>
+          <li>
+            <strong>Notifications:</strong> only if you turn them on: the address your browser&apos;s maker gave for it, and what you
+            chose for each channel. Only the app&apos;s server can read the address. Who wrote, the channel and the start of the
+            message go through Google, Mozilla, Apple or Microsoft, encrypted so that they can&apos;t read them. The address is
+            deleted when you turn notifications off, sign out in that browser or leave.
           </li>
           <li>
             <strong>Calendar:</strong> the title, start and end, project, location or link, notes and sharing of each event. If you make a

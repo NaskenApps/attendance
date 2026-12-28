@@ -27,6 +27,10 @@ export const pageTips = {
     text: "Read the pages under Required reading first, and press I have read this at the bottom of each.",
     learnMore: "/knowledge/guide/employees#read-knowledge-and-confirm-required-pages",
   },
+  mentions: {
+    text: "Press Reply to answer here, or Done if it needs no answer; reading the channel doesn't take a mention off this list.",
+    learnMore: "/knowledge/guide/getting-started#mentions",
+  },
   "project-settings": {
     text: "Set the timezone and meeting days first, because attendance and reports depend on them.",
     learnMore: "/knowledge/guide/managers#project-settings",

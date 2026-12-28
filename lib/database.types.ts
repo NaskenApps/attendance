@@ -891,6 +891,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"mention_marks": {
+                  Row: {
+                    "done": boolean,"marked_at": string,"message_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "done": boolean,"marked_at"?: string,"message_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "done"?: boolean,"marked_at"?: string,"message_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mention_marks_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mention_marks_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"message_choices": {
+                  Row: {
+                    "channel": string,"choice": string,"profile_id": string,"project_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel"?: never,"choice": string,"profile_id": string,"project_id"?: string | null
+                  }
+                  Update: {
+                    "channel"?: never,"choice"?: string,"profile_id"?: string,"project_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "message_choices_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "message_choices_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"message_reads": {
                   Row: {
                     "channel": string,"message_id": string,"profile_id": string,"project_id": string | null,"sent_at": string
@@ -925,14 +977,14 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "author_id": string,"body": string | null,"changed_at": string,"channel": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"mentions": (string)[],"project_id": string | null,"reply_to": string | null
+                    "author_id": string,"body": string | null,"changed_at": string,"channel": string,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"mentions": (string)[],"project_id": string | null,"pushed_at": string | null,"reply_to": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "author_id": string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id": string,"mentions"?: (string)[],"project_id"?: string | null,"reply_to"?: string | null
+                    "author_id": string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id": string,"mentions"?: (string)[],"project_id"?: string | null,"pushed_at"?: string | null,"reply_to"?: string | null
                   }
                   Update: {
-                    "author_id"?: string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"mentions"?: (string)[],"project_id"?: string | null,"reply_to"?: string | null
+                    "author_id"?: string,"body"?: string | null,"changed_at"?: string,"channel"?: never,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"mentions"?: (string)[],"project_id"?: string | null,"pushed_at"?: string | null,"reply_to"?: string | null
                   }
                   Relationships: [
                     {
@@ -1132,6 +1184,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"p256dh": string,"profile_id": string,"session_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"p256dh": string,"profile_id": string,"session_id": string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"p256dh"?: string,"profile_id"?: string,"session_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_subscriptions_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"read_markers": {
                   Row: {
@@ -1543,6 +1615,9 @@ isOneToOne: false
 "claim_knowledge_emails":
 { Args: { "p_page_id": string }; Returns: Json
                            },
+"claim_message_push":
+{ Args: { "p_message_id": string }; Returns: Json
+                           },
 "claim_request_notification":
 { Args: Record<PropertyKey, never>; Returns: {
               "recipient": string,"requester_email": string,"requester_name": string
@@ -1589,6 +1664,9 @@ isOneToOne: false
                            },
 "dismiss_tip":
 { Args: { "p_tip": string }; Returns: undefined
+                           },
+"drop_push_subscription":
+{ Args: { "p_endpoint": string }; Returns: undefined
                            },
 "edit_knowledge_page":
 { Args: { "p_answer"?: string,"p_base"?: number,"p_body": string,"p_change": string,"p_note"?: string,"p_page_id": string,"p_title": string }; Returns: number
@@ -1643,6 +1721,9 @@ isOneToOne: false
                            },
 "github_not_connected":
 { Args: { "p_project_id": string }; Returns: Json
+                           },
+"has_push_subscription":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "hide_todo":
 { Args: { "p_key": string }; Returns: undefined
@@ -1707,6 +1788,9 @@ isOneToOne: false
 "mark_manager_as_left":
 { Args: { "p_last_day": string,"p_note"?: string,"p_profile_id": string }; Returns: undefined
                            },
+"mark_mention":
+{ Args: { "p_done": boolean,"p_message_id": string }; Returns: undefined
+                           },
 "mark_messages_read":
 { Args: { "p_message_id": string,"p_project_id"?: string }; Returns: number
                            },
@@ -1756,6 +1840,9 @@ isOneToOne: false
                            },
 "my_knowledge_drafts":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_mentions":
+{ Args: { "p_after"?: string,"p_after_at"?: string,"p_done"?: boolean }; Returns: Json
                            },
 "my_project":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1872,6 +1959,9 @@ isOneToOne: false
 "release_held_email":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"remove_push_subscription":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "renew_manager_invite":
 { Args: { "p_email_them"?: boolean,"p_invite_id": string }; Returns: boolean
                            },
@@ -1941,6 +2031,9 @@ isOneToOne: false
 "save_pull_requests":
 { Args: { "p_pulls": Json,"p_run": string }; Returns: undefined
                            },
+"save_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_p256dh": string }; Returns: undefined
+                           },
 "save_scheduled_meeting":
 { Args: { "p_cancel_reason"?: string,"p_date": string,"p_project_id": string }; Returns: string
                            },
@@ -1970,6 +2063,9 @@ isOneToOne: false
                            },
 "set_knowledge_section_archived":
 { Args: { "p_archived": boolean,"p_section_id": string }; Returns: undefined
+                           },
+"set_message_choice":
+{ Args: { "p_choice": string,"p_project_id"?: string }; Returns: undefined
                            },
 "set_my_name":
 { Args: { "p_full_name": string }; Returns: undefined

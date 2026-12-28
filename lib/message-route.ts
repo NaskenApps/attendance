@@ -13,10 +13,16 @@ export function answer({ data, error }: { data: unknown; error: { code: string }
   return reply({ error: error.code }, statuses[error.code] ?? 500);
 }
 
+/** Refuses a change that another site asked for. */
+export function refuseOtherSites(request: NextRequest) {
+  const site = request.headers.get("sec-fetch-site");
+  return request.method !== "GET" && site && site !== "same-origin" ? reply({ error: "access" }, 403) : undefined;
+}
+
 /** Reads the channel, and for a change checks that it was asked for from this site. */
 export async function openChannel(request: NextRequest, params: Promise<{ channel: string }>) {
-  const site = request.headers.get("sec-fetch-site");
-  if (request.method !== "GET" && site && site !== "same-origin") return { refusal: reply({ error: "access" }, 403) };
+  const refusal = refuseOtherSites(request);
+  if (refusal) return { refusal };
   const projectId = projectOf((await params).channel);
   if (projectId === undefined) return { refusal: reply({ error: "missing" }, 404) };
   return { p_project_id: projectId ?? undefined };

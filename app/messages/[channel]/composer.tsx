@@ -1,59 +1,97 @@
 "use client";
 
 import { SendHorizontal } from "lucide-react";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { matchPeople, MAX_MESSAGE, mentionBeing, messageLength, withIds, type ChannelPerson } from "@/lib/messages";
+import { answerKey, keepChosen, knownNames, matchPeople, MAX_MESSAGE, mentionBeing, messageLength, readMentions, toTyped, type ChannelPerson } from "@/lib/messages";
 
 type Props = {
   id: string;
   label: string;
-  people: ChannelPerson[];
+  /** Null while they are still loading: until then a typed name can't be worked out, so nothing is sent. */
+  people: ChannelPerson[] | null;
+  /** A message to change, as it is stored. */
   initial?: string;
   /** Given the text as it is stored, with ids for mentions. */
   onSubmit: (body: string) => void;
-  /** Only when changing a message that was sent. */
+  /** For a box that opens and closes. It keeps its text until it is closed, and has its buttons in words. */
   onCancel?: () => void;
+  submitLabel?: string;
+  /** While the text is being sent. */
+  busy?: boolean;
   autoFocus?: boolean;
+  /** Whose "-help" line says who can read it. */
+  helpFor?: string;
 };
 
+const nobody: ChannelPerson[] = [];
+
 /** Where a message is written. Enter sends, Shift and Enter makes a new line, and @ offers the people in the channel. */
-export function Composer({ id, label, people, initial = "", onSubmit, onCancel, autoFocus }: Props) {
-  const [text, setText] = useState(initial);
-  const [cursor, setCursor] = useState(initial.length);
+export function Composer({ id, label, people: loaded, initial = "", onSubmit, onCancel, submitLabel = "Save", busy = false, autoFocus, helpFor = "message-box" }: Props) {
+  const people = loaded ?? nobody;
+  const [start] = useState(() => toTyped(initial, Object.fromEntries(people.map((person) => [person.id, person.name]))));
+  const [text, setText] = useState(start.text);
+  const [names, setNames] = useState(start.chosen);
+  const [cursor, setCursor] = useState(start.text.length);
+  // Who was meant by a name that fits several people, once someone tried to send it.
+  const [asking, setAsking] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, string | null>>({});
   const [chosen, setChosen] = useState(0);
   // Where the "@" was for which Escape closed the list.
   const [closedAt, setClosedAt] = useState<number>();
   const field = useRef<HTMLTextAreaElement>(null);
   const listId = useId();
+  const known = useMemo(() => knownNames(people), [people]);
 
   const typing = mentionBeing(text, cursor);
   const offered = typing && typing.start !== closedAt ? matchPeople(people, typing.query) : [];
   const picked = offered[Math.min(chosen, offered.length - 1)];
-  const body = withIds(text.trim(), people);
+  const { body, unclear } = readMentions(text, known, names, answers);
+  const question = asking ? unclear[0] : undefined;
   const length = messageLength(body);
-  const canSend = length > 0 && length <= MAX_MESSAGE;
+  const canSend = loaded !== null && !busy && length > 0 && length <= MAX_MESSAGE;
 
-  function submit() {
+  function change(next: string) {
+    setNames(keepChosen(text, next, names));
+    setText(next);
+    setChosen(0);
+    // A changed text may mean someone else.
+    setAsking(false);
+    setAnswers({});
+  }
+
+  function submit(given = answers) {
     if (!canSend) return;
-    onSubmit(body);
+    const read = readMentions(text, known, names, given);
+    if (read.unclear.length > 0) return setAsking(true);
+    setAsking(false);
+    onSubmit(read.body);
     if (!onCancel) {
-      setText("");
+      change("");
       setCursor(0);
-      field.current?.focus();
     }
+    field.current?.focus();
+  }
+
+  function answer(id: string | null) {
+    if (!question) return;
+    const given = { ...answers, [answerKey(question)]: id };
+    setAnswers(given);
+    submit(given);
   }
 
   function mention(person: ChannelPerson) {
     if (!typing) return;
     const before = `${text.slice(0, typing.start)}@${person.name} `;
+    const next = before + text.slice(cursor);
+    const name = { start: typing.start, end: before.length - 1, id: person.id };
     // At once, so that whatever is typed next goes after the name and not where the cursor was.
     flushSync(() => {
-      setText(before + text.slice(cursor));
+      change(next);
+      setNames([...keepChosen(text, next, names).filter(({ start, end }) => end <= name.start || start >= name.end), name]);
       setCursor(before.length);
-      setChosen(0);
     });
     field.current?.focus();
     field.current?.setSelectionRange(before.length, before.length);
@@ -92,6 +130,40 @@ export function Composer({ id, label, people, initial = "", onSubmit, onCancel, 
         submit();
       }}
     >
+      {question && (
+        <div
+          key={answerKey(question)}
+          role="group"
+          aria-labelledby={`${id}-question`}
+          className="mb-2 rounded-lg border bg-popover p-2"
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.stopPropagation();
+            setAsking(false);
+            field.current?.focus();
+          }}
+        >
+          <p id={`${id}-question`} className="font-medium break-words">
+            Who do you mean by @{question.typed}?
+          </p>
+          <ul className="mt-1 max-h-48 overflow-y-auto">
+            {[...question.people, { id: null, name: "Nobody, send it as text" }].map((person, index) => (
+              <li key={person.id}>
+                <Button
+                  variant="ghost"
+                  // Straight to the first answer, so that it takes no more than Tab and Enter.
+                  autoFocus={index === 0}
+                  aria-describedby={index === 0 ? `${id}-question` : undefined}
+                  className={`w-full justify-start text-left break-words whitespace-normal focus-visible:-outline-offset-2 ${person.id ? "text-foreground" : ""}`}
+                  onClick={() => answer(person.id)}
+                >
+                  {person.name}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {picked && (
         <ul id={listId} role="listbox" aria-label="People to mention" className="absolute bottom-full left-0 z-10 mb-1 w-72 max-w-full rounded-lg border bg-popover p-1">
           {offered.map((person) => (
@@ -119,28 +191,28 @@ export function Composer({ id, label, people, initial = "", onSubmit, onCancel, 
           id={id}
           rows={1}
           autoFocus={autoFocus}
+          readOnly={busy}
           value={text}
           className="field-sizing-content max-h-48 min-h-9 resize-none pointer-coarse:min-h-11"
           onChange={(event) => {
-            setText(event.currentTarget.value);
+            change(event.currentTarget.value);
             setCursor(event.currentTarget.selectionStart);
-            setChosen(0);
             setClosedAt(undefined);
           }}
           onSelect={(event) => setCursor(event.currentTarget.selectionStart)}
           onKeyDown={onKeyDown}
-          aria-describedby={`message-box-help ${id}-count`}
+          aria-describedby={`${helpFor}-help ${id}-count`}
           aria-autocomplete="list"
           aria-controls={picked && listId}
           aria-activedescendant={picked && `${listId}-${picked.id}`}
         />
         {onCancel ? (
           <>
-            <Button variant="ghost" onClick={onCancel}>
+            <Button variant="ghost" disabled={busy} onClick={onCancel}>
               Cancel
             </Button>
             <Button type="submit" disabled={!canSend}>
-              Save
+              {submitLabel}
             </Button>
           </>
         ) : (

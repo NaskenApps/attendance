@@ -45,6 +45,25 @@ On Supabase these needed no rule, because the secret key skipped them all.
 | Mention someone | Only people in the channel: `private.is_in_channel`, the same rule for another person | `send_message`, `edit_message` |
 | List channels and count unread messages | Everyone, for their own channels | `my_channels`, `my_attention` |
 
+## Added for mentions
+
+`0006_mentions.sql` adds no policies either. `mention_marks` is closed to everyone. Tested in `mentions` and `permissions`.
+
+| What | Who | Function |
+| --- | --- | --- |
+| Read the messages that mention someone, and where each stands | Only the person mentioned, not the owner either, and only in channels they can read now | `my_mentions`, `my_attention` |
+| Mark one as done, or move it back | Only the person mentioned, while they can read it. To anyone else there is no such message | `mark_mention` |
+
+## Added for notifications
+
+`0005_push.sql` adds no policies either. `push_subscriptions` and `message_choices` are closed to everyone. Tested in `push` and `permissions`.
+
+| What | Who | Function |
+| --- | --- | --- |
+| Turn notifications on, off or see whether they are on, in this browser | Every member, for the browser they are signed in with. Only addresses of Google's, Mozilla's, Apple's and Microsoft's push services | `save_push_subscription`, `remove_push_subscription`, `has_push_subscription` |
+| Choose what to hear about in a channel | Whoever is in the channel, for themselves | `set_message_choice` |
+| Read where to send, and forget an address that is gone | The server only. It gets each message once, and only people who are in the channel at that moment | `claim_message_push`, `drop_push_subscription` |
+
 ## Rules on tables
 
 Tested through the API in `tests/db/`, most of all in `permissions.test.ts`, `access.test.ts` and `sharing.test.ts`.

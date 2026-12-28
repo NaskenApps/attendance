@@ -53,6 +53,7 @@ const routes: Record<string, (s: Showcase) => string> = {
   // Newer than the baseline: added to it by hand, open to every member.
   "/messages": () => "/messages",
   "/messages/everyone": () => "/messages/everyone",
+  "/messages/mentions": () => "/messages/mentions",
   "/messages/[channel]": (s) => `/messages/${s.project}`,
   "/my/attendance": () => "/my/attendance",
   "/my/project/files": () => "/my/project/files",

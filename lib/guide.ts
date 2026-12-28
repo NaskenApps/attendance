@@ -37,6 +37,7 @@ export function ownGuide(viewer: GuideViewer): GuideSlug {
 export const howTo = {
   home: "/knowledge/guide/getting-started#home",
   messages: "/knowledge/guide/getting-started#messages",
+  mentions: "/knowledge/guide/getting-started#mentions",
   work: "/knowledge/guide/employees#create-a-work-item-and-assign-it",
   calendar: "/knowledge/guide/employees#to-dos-team-day-and-calendar-sharing",
   toDos: "/knowledge/guide/employees#to-dos-team-day-and-calendar-sharing",

@@ -143,6 +143,7 @@ export const noHint = [
   "app/knowledge/[pageId]/controls.tsx: Project",
   "app/knowledge/editor.tsx: Title",
   "app/knowledge/search.tsx: Search titles and text",
+  "app/messages/notifications.tsx: {label}",
   "app/pending/employee-form.tsx: Full name",
   "app/settings/audit/page.tsx: Who",
   "app/settings/audit/page.tsx: {name === \"from\" ? \"From\" : \"To\"}",

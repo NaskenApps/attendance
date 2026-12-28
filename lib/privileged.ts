@@ -320,3 +320,24 @@ export async function confirmUpload(bucket: string, name: string, size: number, 
   const { error } = await secretClient().rpc("confirm_upload", { p_bucket: bucket, p_name: name, p_size: size, p_type: type });
   if (error) throw new Error("Could not record a file", { cause: error });
 }
+
+export type MessagePush = {
+  project_id: string | null;
+  sender: string;
+  channel: string;
+  text: string;
+  to: { endpoint: string; p256dh: string; auth: string }[];
+};
+
+/** What to notify about a new message, and the browsers to send it to. Null when that was done before. The database checks access. */
+export async function claimMessagePush(messageId: string) {
+  const { data, error } = await secretClient().rpc("claim_message_push", { p_message_id: messageId });
+  if (error) throw new Error("Could not list who to notify", { cause: error });
+  return data as unknown as MessagePush | null;
+}
+
+/** The push service said this browser is gone. */
+export async function dropPushSubscription(endpoint: string) {
+  const { error } = await secretClient().rpc("drop_push_subscription", { p_endpoint: endpoint });
+  if (error) throw new Error("Could not remove a browser", { cause: error });
+}
