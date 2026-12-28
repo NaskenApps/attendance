@@ -17,7 +17,7 @@ import { ItemTable } from "./work-tables";
 export const metadata: Metadata = { title: "My work" };
 
 /**
- * A manager's or the Owner's work across their projects, in one list: what people asked of them, what was
+ * A manager's or the CEO's work across their projects, in one list: what people asked of them, what was
  * escalated and what they asked of others. Their private to-dos are the other tab; any other or older tab in
  * the address opens the list. An employee's one place for work is their project's Work tab, so their old
  * addresses here go to its sections.
