@@ -879,6 +879,28 @@
       "at": "/messages/everyone"
     }
   },
+  "/messages/mentions": {
+    "signedOut": {
+      "reached": false,
+      "at": "/sign-in"
+    },
+    "employee": {
+      "reached": true,
+      "at": "/messages/mentions"
+    },
+    "lead": {
+      "reached": true,
+      "at": "/messages/mentions"
+    },
+    "manager": {
+      "reached": true,
+      "at": "/messages/mentions"
+    },
+    "owner": {
+      "reached": true,
+      "at": "/messages/mentions"
+    }
+  },
   "/messages/[channel]": {
     "signedOut": {
       "reached": false,

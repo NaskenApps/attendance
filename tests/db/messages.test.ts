@@ -10,7 +10,7 @@ type Message = {
 };
 type Page = { messages: Message[]; first_unread: string | null; has_older: boolean; has_newer: boolean; now: string; archived: boolean; can_moderate: boolean };
 type Changes = { now: string; reset: boolean; archived: boolean; messages: Message[] };
-type Attention = { news: { kind: string; id: string; title: string; detail: string; by: string; href: string }[]; total: number; counts: { messages: number } };
+type Attention = { news: { kind: string; id: string; title: string; detail: string; by: string; href: string }[]; total: number; counts: { messages: number; mentions: number } };
 
 const today = todayIn("Asia/Kolkata");
 let project: string;
@@ -333,7 +333,7 @@ describe("reading", () => {
 });
 
 describe("what needs someone", () => {
-  it("counts every unread message in the sidebar, and only mentions and replies as news", async () => {
+  it("counts every unread message in the sidebar, and only replies as news, while mentions are to do", async () => {
     const room = await addProjectRow("Messages news");
     const [a, b] = [await join("Asha", room), await join("Bilal", room)];
     const before = await attention(a);
@@ -349,14 +349,14 @@ describe("what needs someone", () => {
     expect(now.counts.messages).toBe(before.counts.messages + 3);
     expect(now.total).toBe(before.total + 2);
     expect(now.news.filter(({ kind }) => kind === "message")).toMatchObject([
-      { id: mention.id, title: "Messages news", detail: "mentioned you in a message", by: "Bilal", href: `/messages/${room}?m=${mention.id}` },
-      { id: reply.id, detail: "replied to your message" },
+      { id: reply.id, title: "Messages news", detail: "replied to your message", by: "Bilal", href: `/messages/${room}?m=${reply.id}` },
     ]);
-    // Never for oneself, and gone once read.
+    expect(now.counts.mentions).toBe(1);
+    // Never for oneself, and gone once read. The mention stays to do: it was read, not answered.
     expect((await attention(b)).news.filter(({ kind }) => kind === "message")).toEqual([]);
     await apiClient(a).rpc("mark_messages_read", { p_message_id: mention.id, ...at(room) });
     const after = await attention(a);
-    expect([after.counts.messages, after.total]).toEqual([before.counts.messages, before.total]);
+    expect([after.counts.messages, after.counts.mentions, after.total]).toEqual([before.counts.messages, 1, before.total + 1]);
     expect(await sql("select count(*)::int as n from public.read_markers where profile_id = $1", [a])).toEqual([{ n: 0 }]);
   });
 });

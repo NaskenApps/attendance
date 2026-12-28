@@ -891,6 +891,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"mention_marks": {
+                  Row: {
+                    "done": boolean,"marked_at": string,"message_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "done": boolean,"marked_at"?: string,"message_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "done"?: boolean,"marked_at"?: string,"message_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mention_marks_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mention_marks_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"message_choices": {
                   Row: {
                     "channel": string,"choice": string,"profile_id": string,"project_id": string | null
@@ -1762,6 +1788,9 @@ isOneToOne: false
 "mark_manager_as_left":
 { Args: { "p_last_day": string,"p_note"?: string,"p_profile_id": string }; Returns: undefined
                            },
+"mark_mention":
+{ Args: { "p_done": boolean,"p_message_id": string }; Returns: undefined
+                           },
 "mark_messages_read":
 { Args: { "p_message_id": string,"p_project_id"?: string }; Returns: number
                            },
@@ -1811,6 +1840,9 @@ isOneToOne: false
                            },
 "my_knowledge_drafts":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_mentions":
+{ Args: { "p_after"?: string,"p_after_at"?: string,"p_done"?: boolean }; Returns: Json
                            },
 "my_project":
 { Args: Record<PropertyKey, never>; Returns: Json

@@ -71,7 +71,8 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
           </li>
           <li>
             <strong>Messages:</strong> what you write in a project&apos;s channel or in Everyone, when, who you mention or answer, and whether you
-            changed it. For each channel, the last message you have read, which nobody else can see. Everyone in the channel can read
+            changed it. For each channel, the last message you have read, which nobody else can see. For
+            messages that mention you, which ones you marked as done or moved back to waiting, and when; only you see that. Everyone in the channel can read
             your messages: the people who work on the project, its managers and the owner, and in Everyone all members. Deleting
             a message removes its text for good, and leaves a line saying that a message was deleted.
           </li>
