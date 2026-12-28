@@ -82,7 +82,7 @@ test("two people see each other's messages, edits and deletions without reloadin
   await expectNoSidewaysScroll(one);
 });
 
-test("unread messages are counted, mentions and replies are news, and reading clears both", async ({ page, context }) => {
+test("unread messages are counted, replies are news, and reading clears both", async ({ page, context }) => {
   const { project, name, names, priya, ravi } = await makeTeam();
   const question = await sendAs(ravi, project, "Who has the key?");
   await sendAs(priya, project, "I do", question);
