@@ -1,9 +1,10 @@
 import { ListChecks } from "lucide-react";
 import Link from "next/link";
-import { NewWorkItem, RaiseBlocker } from "@/app/work/forms";
-import { BlockerTable, ItemTable } from "@/app/work/work-tables";
+import { NewWorkItem } from "@/app/work/forms";
+import { ItemTable } from "@/app/work/work-tables";
 import { EmptyState } from "@/components/empty-state";
 import { ListPart } from "@/components/list-part";
+import { PageTip } from "@/components/page-tip";
 import { MarkAllRead } from "@/components/unread";
 import { getUnread } from "@/lib/attention-data";
 import { overdueFirst, workStates, type WorkFilter, type WorkItem } from "@/lib/work";
@@ -25,34 +26,27 @@ type Props = {
 };
 
 /**
- * A project's open and overdue items, its blockers, and the whole history with filters. Each person
+ * A project's open and overdue items, and the whole history with filters. Each person
  * sees only the items the database lets them see.
  */
 export async function ProjectWorkBoard({ project, filter, path, download = true, mine }: Props) {
   const [board, history, people, askable] = await Promise.all([
-    getProjectWork(project.id, filter.from, filter.to),
+    getProjectWork(project.id),
     getWorkHistory(project.id, filter),
     getWorkPeople(project.id),
     getAskable(),
   ]);
   const here = askable.filter(({ id }) => id === project.id);
   const overdue = board.open.filter(({ overdue: late }) => late);
-  const [unread, unreadBlockers] = await Promise.all([
-    getUnread("work_item", [...board.open, ...history].map(({ id }) => id)),
-    getUnread("blocker", [...board.blockers, ...board.resolved].map(({ id }) => id)),
-  ]);
-  const unreadIn = (list: { id: string }[], set = unread) => [...new Set(list.map(({ id }) => id).filter((id) => set.has(id)))];
+  const unread = await getUnread("work_item", [...board.open, ...history].map(({ id }) => id));
+  const unreadIn = (list: { id: string }[]) => list.map(({ id }) => id).filter((id) => unread.has(id));
   const query = new URLSearchParams(Object.entries(filter).filter((entry): entry is [string, string] => Boolean(entry[1])));
 
   return (
     <>
+      <PageTip id="project-work" />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {here.length > 0 && !project.archived && (
-          <div className="flex flex-wrap gap-2">
-            <NewWorkItem projects={here} />
-            <RaiseBlocker projects={here} />
-          </div>
-        )}
+        {here.length > 0 && !project.archived && <NewWorkItem projects={here} />}
         {/* What involves a manager themselves, across projects, is on My work; this is the team's board. */}
         {!mine && (
           <Link href="/work" className="link ml-auto inline-flex min-h-9 items-center text-sm pointer-coarse:min-h-11">
@@ -72,16 +66,6 @@ export async function ProjectWorkBoard({ project, filter, path, download = true,
           </ListPart>
         </>
       )}
-      <ListPart id="blockers" title={`Blockers (${board.blockers.length})`} action={<MarkAllRead kind="blocker" ids={unreadIn(board.blockers, unreadBlockers)} />}>
-        {board.blockers.length > 0 ? <BlockerTable caption="Open blockers" blockers={board.blockers} unread={unreadBlockers} /> : <p className="text-muted-foreground">Nothing is blocked. Press Raise a blocker when something is stuck.</p>}
-      </ListPart>
-      <ListPart id="resolved" title={`Resolved (${board.resolved.length})`}>
-        {board.resolved.length > 0 ? (
-          <BlockerTable caption="Resolved blockers" blockers={board.resolved} resolved unread={unreadBlockers} />
-        ) : (
-          <p className="text-muted-foreground">No blockers were resolved{filter.from || filter.to ? " in this period" : ""}.</p>
-        )}
-      </ListPart>
       <section id="history" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <h2 className="text-base font-medium">History ({history.length})</h2>

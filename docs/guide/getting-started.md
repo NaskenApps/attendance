@@ -10,7 +10,7 @@ This page is for everyone. The examples use made-up people and projects, such as
 | **My project** | Employees only, shown with your project's name: your project's overview, work, reviews, weekly reports, files and calendar, as tabs. Its **Work** tab is an employee's one place for work. |
 | **Messages** | A channel for each of your projects, and one for everyone. |
 | **My to-dos** | Employees only: your own to-dos, and those others share with you. |
-| **My work** | Managers and the Owner: work across their projects, blockers in all of them, and their to-dos. |
+| **My work** | Managers and the Owner: work items across their projects, and their to-dos. |
 | **Calendar** | Your events, your projects' meetings, and **Team day** for everyone's day side by side. For employees it is a tab of their project. |
 | **My time** | Your hours, private to you, and time others chose to share with you. |
 | **Help** | This guide, opened at the page for your role. |
@@ -50,7 +50,7 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 
 1. **Needs you** lists what you haven't done yet, the same list as **To do** under the bell.
 2. **Today** shows today's meetings. Employees see their next meeting, this week's report and what's waiting on them. At the very bottom, one quiet line gives an employee's attendance this month, with **History**.
-3. **Since you last looked** lists what happened to work items and blockers, grouped by day. Press **Mark as caught up** when you've read it, and next time you see only what's new.
+3. **Since you last looked** lists what happened to work items, grouped by day. Press **Mark as caught up** when you've read it, and next time you see only what's new.
 
 ## Messages
 
@@ -99,7 +99,7 @@ If the page says that notifications are blocked, allow them for this site in the
 The bell at the top of every page shows how many things need you. The same number is in the browser tab's title.
 
 1. Press the bell to open **Needs your attention**. It also opens by itself once after you sign in, when something is waiting.
-2. **To do** lists what you haven't done yet: reviews waiting for you, work items assigned to you (overdue ones first, in red), your weekly report, mentions to answer, required pages to read, connecting GitHub, and blockers you're on. Managers also see people waiting for approval, escalated items, suggestions to review and people who haven't connected GitHub. An entry leaves only when it's done.
+2. **To do** lists what you haven't done yet: reviews waiting for you, work items assigned to you (overdue ones first, in red), your weekly report, mentions to answer, required pages to read, and connecting GitHub. Managers also see people waiting for approval, overdue items in their projects (one line when there are several), suggestions to review and people who haven't connected GitHub. An entry leaves only when it's done.
 3. Press **Hide until tomorrow** to put an entry away for the day. Overdue items, mentions and required reading can't be hidden.
 4. **New for you** lists what happened since you last looked, such as a new request, a reply or a decision. Open an entry to clear it.
 5. Anything new to you is **bold**, with a small dot, in every list until you open it. Press **Mark all as read** to clear a whole list.

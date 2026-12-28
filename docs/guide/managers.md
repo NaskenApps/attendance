@@ -7,7 +7,7 @@ Managers run one or more projects. A manager has **View** or **Edit** access to 
 | Item | What it's for |
 | --- | --- |
 | **Home** | Approvals and overdue items under **Needs you**, today's meetings with **Start** or **Record**, and what changed. |
-| **My work** | Work items asked of you, escalated to you, or that you asked of others; blockers; your to-dos. |
+| **My work** | One list of work items: asked of you, escalated to you, or that you asked of others. Your to-dos are the other tab. |
 | **Calendar** | Your events, your projects' meetings, and **Team day**. |
 | **My time** | Your own hours, private to you, and time others chose to share with you. |
 | **Projects** | Every project you can see, and each project's tabs. |
@@ -23,7 +23,7 @@ Each project has these tabs:
 | **Overview** | A link to the project's channel, today, what needs attention, the last 7 days of work and the newest files. |
 | **Meetings** | Start meetings and take attendance. |
 | **People** | Add, move and mark people as left; who hasn't connected GitHub; and, for the Owner, access and tech leads. |
-| **Work** | Work items and blockers. |
+| **Work** | The project's work items. |
 | **Reports** | **Attendance**, **Weekly reports** and **Code reviews** for the project. |
 | **Files** | Links to the project's documents. |
 | **Email** | Email the team. Editors only, once email is set up. |
@@ -101,11 +101,13 @@ With **View** access you can see a project; with **Edit** access you can change 
 
 ## The Work tab
 
+Need an answer? Mention someone in [Messages](/messages). Need something done by a date? Make a work item.
+
 1. Open the project's **Work** tab.
-2. **Overdue** and **Open** list the work items; **Blockers** and **Resolved** list the blockers.
+2. **Overdue** and **Open** list the work items.
 3. **History** lists every change. Filter it by person, state and period.
 4. Press **Download CSV** to keep a copy.
-5. Overdue items in your projects also show under **Escalated** on [My work](/work).
+5. Overdue items in your projects also show on [My work](/work), at the top of one list with what was asked of you and what you asked. On **Home** and in the bell, two or more overdue items are one line, such as **6 overdue work items**, that opens the list. Items assigned to you keep their own lines.
 
 ## Messages in your projects
 

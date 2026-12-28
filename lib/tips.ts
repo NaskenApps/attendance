@@ -8,12 +8,12 @@ export const pageTips = {
     learnMore: "/knowledge/guide/employees#your-time-is-private",
   },
   work: {
-    text: "Press New work item to ask someone for something; it's due in 2 working days unless you change it.",
+    text: "Need an answer? Mention someone in Messages. Need something done by a date? Make a work item.",
     learnMore: "/knowledge/guide/employees#create-a-work-item-and-assign-it",
   },
   "project-work": {
-    text: "Read Waiting on me first, and press New work item to ask a teammate for something; it's due in 2 working days unless you change it.",
-    learnMore: "/knowledge/guide/employees#your-project",
+    text: "Need an answer? Mention someone in Messages. Need something done by a date? Make a work item.",
+    learnMore: "/knowledge/guide/employees#create-a-work-item-and-assign-it",
   },
   home: {
     text: "Read what needs you first each day, and press Mark as caught up once you've read what changed.",

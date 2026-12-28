@@ -22,13 +22,13 @@ What everyone on a project can do. Start with [Getting started](/knowledge/guide
 Your project's item in the left panel opens [its page](/my/project). The tabs:
 
 - **Overview**: your next meeting and this week's report, what's waiting on you and what you asked in this project, the team's latest weekly reports, the five newest files, the project's Knowledge pages, and a link to **Messages for this project**. A part with nothing in it is left out.
-- **Work**: your one place for work. In order: **Waiting on me**, **I asked**, the team's **Blockers**, **Resolved** blockers, and the **History** with filters, under **New work item** and **Raise a blocker**. In the first two, overdue items come first and are marked **Overdue**.
+- **Work**: your one place for work. In order: **Waiting on me**, **I asked**, and the **History** with filters, under **New work item**. In the first two, overdue items come first and are marked **Overdue**.
 - **Reviews**: pull requests waiting for your review, your requests, your last 30 days, **Request a review** and **Connect GitHub**.
 - **Weekly reports**: write, submit and look back at yours, and read the team's when your project shares them.
 - **Files**: links to the project's documents.
 - **Calendar**: month, week, day and **Team day**, with the project's meetings, your events and your to-do dates.
 
-Old links to Calendar, Reviews and Weekly reports still work: they open the same tab of your project. Old links to My work open the matching part of the **Work** tab, and its to-dos open **My to-dos**. Links to a blocker, from the bell, **Needs you** or **Since you last looked**, open **Blockers**.
+Old links to Calendar, Reviews and Weekly reports still work: they open the same tab of your project. Old links to My work open the matching part of the **Work** tab, and its to-dos open **My to-dos**.
 
 ## Clock in and out and choose a project
 
@@ -91,6 +91,8 @@ Connect your GitHub account so your commits, pull requests and reviews count und
 
 ## Create a work item and assign it
 
+Need an answer? Mention someone in [Messages](/messages). Need something done by a date? Make a work item.
+
 A work item asks someone for something and keeps track of it until it is done.
 
 1. Open your project's [Work](/my/project/work) tab.
@@ -103,18 +105,10 @@ A work item asks someone for something and keeps track of it until it is done.
 
 To ask about something said in your project's channel, press **…** beside the message in [Messages](/messages), then **Make a work item**. The text and a link back are filled in.
 
-## Raise a blocker and press "I'm on it"
-
-1. Open your project's [Work](/my/project/work) tab and press **Raise a blocker**.
-2. Fill in **What is blocked?**, **Why?** and **Who can unblock it? (optional)**.
-3. Press **Raise blocker**. Everyone on the project can see it.
-4. Your team's blockers are under **Blockers** on the [Work](/my/project/work#blockers) tab. If you can help with one, open it and press **I'm on it**. A work item is made for you.
-5. When you mark that item done, the blocker resolves by itself.
-
 ## Since you last looked
 
 1. Open [Home](/#since) and find **Since you last looked**.
-2. It lists new, done, overdue and escalated items and blockers, grouped by day.
+2. It lists new, done, overdue and escalated items, grouped by day.
 3. What others asked of you, and what you asked of others, are on your project's [Work](/my/project/work#waiting-on-me) tab under **Waiting on me** and **I asked**.
 4. When you have read it, press **Mark as caught up**.
 

@@ -50,10 +50,9 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             <strong>To-dos:</strong> the title, notes, due date, project and sharing of each one, and when it was done. Deleting one removes it for good.
           </li>
           <li>
-            <strong>Work items and blockers:</strong> who asked whom for what in a project, the due date, every update and change
-            of state with who made it and when, and blockers with who raised, took and resolved them. They are never deleted. An
-            item is seen by the person who asked, the person asked, people who can edit the project, and its managers and the
-            owner. Everyone in a project sees its blockers. When someone leaves, the items they were asked for go back to whoever
+            <strong>Work items:</strong> who asked whom for what in a project, the due date, and every update and change of state with
+            who made it and when. They are never deleted. An item is seen by the person who asked, the person asked, people who can
+            edit the project, and its managers and the owner. When someone leaves, the items they were asked for go back to whoever
             asked.
           </li>
           <li>

@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState, useState, useTransition, type ReactNode } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { SubmitButton } from "@/components/button";
 import { Field, FormMessage, SelectField } from "@/components/field";
 import { FormDialog, thenDone } from "@/components/form-dialog";
 import { Button } from "@/components/ui/button";
-import { changeWorkItem, createWorkItem, raiseBlocker, settleBlocker, takeBlocker, type BlockerState, type ItemState, type NoteState } from "./actions";
+import { changeWorkItem, createWorkItem, type ItemState, type NoteState } from "./actions";
 
 export type Askable = { id: string; name: string; default_due_on: string; people: { id: string; name: string }[] }[];
 
@@ -86,46 +86,6 @@ function ItemForm({ projects, initial, onDone }: { projects: Askable; initial?: 
   );
 }
 
-export function RaiseBlocker({ projects, itemId, primary = false }: { projects: Askable; itemId?: string; primary?: boolean }) {
-  return (
-    <FormDialog
-      trigger={<Button variant={primary ? "default" : "outline"}>Raise a blocker</Button>}
-      title="Raise a blocker"
-      description="Everyone in the project can see it, and anyone can say they're on it."
-    >
-      {(close) => <BlockerForm projects={projects} itemId={itemId} onDone={close} />}
-    </FormDialog>
-  );
-}
-
-function BlockerForm({ projects, itemId, onDone }: { projects: Askable; itemId?: string; onDone: () => void }) {
-  const [state, action] = useActionState<BlockerState, FormData>(thenDone(raiseBlocker, onDone), {});
-  const { field, project } = useProject(projects, state.values?.project_id);
-  const { values, errors } = state;
-  return (
-    <form action={action} className="space-y-4" noValidate>
-      {field}
-      <input type="hidden" name="item_id" value={itemId ?? ""} />
-      <Field help="What can't move forward, such as Release 2.1." name="what" id="blocker-what" label="What is blocked?" placeholder="Release 2.1" maxLength={200} defaultValue={values?.what} error={errors?.what?.[0]} />
-      <Field help="What is in the way, so someone can help." name="why" id="blocker-why" label="Why?" multiline maxLength={2000} defaultValue={values?.why} error={errors?.why?.[0]} />
-      <SelectField help="Optional. The person who can most likely clear it."
-        key={project?.id}
-        id="blocker-unblocker"
-        name="unblocker_id"
-        label="Who can unblock it? (optional)"
-        placeholder="Not sure"
-        disabled={!project}
-        options={[{ value: "", label: "Not sure" }, ...(project?.people ?? []).map(({ id, name }) => ({ value: id, label: name }))]}
-        defaultValue={values?.unblocker_id}
-      />
-      <FormMessage state={state} />
-      <div className="flex justify-end">
-        <SubmitButton pendingLabel="Raising…">Raise blocker</SubmitButton>
-      </div>
-    </form>
-  );
-}
-
 type Change = Parameters<typeof changeWorkItem>[0];
 
 /** A dialog with a note, for each change to an item. */
@@ -141,23 +101,6 @@ export function ChangeItem({ id, change, label, title, note, done, primary }: {
   return (
     <FormDialog trigger={<Button variant={primary ? "default" : "outline"}>{label}</Button>} title={title}>
       {(close) => <NoteForm action={changeWorkItem.bind(null, change, id)} note={note} button={label} done={done} onDone={close} />}
-    </FormDialog>
-  );
-}
-
-export function SettleBlocker({ id, kind }: { id: string; kind: "resolve" | "reopen" }) {
-  const label = kind === "resolve" ? "Resolve" : "Reopen";
-  return (
-    <FormDialog trigger={<Button variant="outline">{label}</Button>} title={kind === "resolve" ? "Resolve this blocker?" : "Reopen this blocker?"}>
-      {(close) => (
-        <NoteForm
-          action={settleBlocker.bind(null, kind, id)}
-          note={{ label: kind === "resolve" ? "How was it resolved?" : "Why is it blocked again?" }}
-          button={label}
-          done={kind === "resolve" ? "Blocker resolved" : "Blocker reopened"}
-          onDone={close}
-        />
-      )}
     </FormDialog>
   );
 }
@@ -178,20 +121,5 @@ function NoteForm({ action: run, note, button, done, onDone }: {
         <SubmitButton pendingLabel="Saving…">{button}</SubmitButton>
       </div>
     </form>
-  );
-}
-
-export function TakeBlocker({ id }: { id: string }) {
-  const [pending, start] = useTransition();
-  const [problem, setProblem] = useState<string>();
-  return (
-    <div className="space-y-1">
-      <Button disabled={pending} onClick={() => start(async () => setProblem((await takeBlocker(id)).message))}>
-        {pending ? "Saving…" : "I'm on it"}
-      </Button>
-      <p aria-live="polite" className="text-destructive empty:hidden">
-        {problem}
-      </p>
-    </div>
   );
 }

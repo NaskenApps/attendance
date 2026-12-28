@@ -35,7 +35,7 @@ const ask = async (project: string, by: string, of: string, title: string, due: 
     [project, title, by, of, addDays(today, due)],
   ))[0].id;
 
-const sections = /^(Waiting on me|I asked|Team's open items|Blockers|Resolved|History) \(\d+\)$/;
+const sections = /^(Waiting on me|I asked|Team's open items|History) \(\d+\)$/;
 const sectionsOf = (page: Page) => page.getByRole("heading", { level: 2, name: sections });
 const myWorkTabs = (page: Page) => page.getByRole("navigation", { name: "My work" }).getByRole("link");
 
@@ -60,7 +60,7 @@ test("each old My work address opens the right part of the Work tab, or My to-do
     ["/work", "/my/project/work#waiting-on-me"],
     ["/work?tab=asked-of-me", "/my/project/work#waiting-on-me"],
     ["/work?tab=i-asked", "/my/project/work#i-asked"],
-    ["/work?tab=blockers", "/my/project/work#blockers"],
+    ["/work?tab=blockers", "/my/project/work#waiting-on-me"],
     ["/work?tab=to-dos", "/to-dos"],
     ["/work?tab=to-dos&view=shared", "/to-dos/shared"],
   ]) {
@@ -72,7 +72,7 @@ test("each old My work address opens the right part of the Work tab, or My to-do
   await expect(page.locator("#waiting-on-me")).toBeVisible();
 });
 
-test("the Work tab has the five sections in order, overdue first and marked, and a tech lead also the team's", async ({ page, context }) => {
+test("the Work tab has its sections in order, overdue first and marked, and a tech lead also the team's", async ({ page, context }) => {
   const { project, asker, doer, other, lead } = await makeTeam();
   const late = named("Late slides");
   const soon = named("Soon notes");
@@ -85,16 +85,16 @@ test("the Work tab has the five sections in order, overdue first and marked, and
 
   await signInAs(context, asker);
   await page.goto("/my/project/work");
-  await expect(sectionsOf(page)).toHaveText(["Waiting on me (2)", "I asked (1)", "Blockers (0)", "Resolved (0)", "History (3)"]);
+  await expect(sectionsOf(page)).toHaveText(["Waiting on me (2)", "I asked (1)", "History (3)"]);
   const waiting = page.getByRole("table", { name: "Waiting on me" }).getByRole("row");
   await expect(waiting.nth(1)).toContainText(late);
   await expect(waiting.nth(1)).toContainText("Overdue");
   await expect(waiting.nth(2)).toContainText(soon);
   await expect(waiting.nth(2)).not.toContainText("Overdue");
   await expect(page.getByRole("table", { name: "I asked" })).toContainText(mine);
-  // Still at the top: the two buttons, and no link to My work or note about it.
+  // Still at the top: the button, and no link to My work or note about it.
   await expect(page.getByRole("button", { name: "New work item" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Raise a blocker" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Raise a blocker" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "My work", exact: true })).toHaveCount(0);
   await expect(page.getByText(/Work items you asked for/)).toHaveCount(0);
   await expectNoSidewaysScroll(page);
@@ -107,14 +107,14 @@ test("the Work tab has the five sections in order, overdue first and marked, and
 
   await signInAs(context, lead);
   await page.goto("/my/project/work");
-  await expect(sectionsOf(page)).toHaveText(["Waiting on me (0)", "I asked (0)", "Team's open items (4)", "Blockers (0)", "Resolved (0)", "History (4)"]);
+  await expect(sectionsOf(page)).toHaveText(["Waiting on me (0)", "I asked (0)", "Team's open items (4)", "History (4)"]);
   const team = page.getByRole("table", { name: "Team's open items" }).getByRole("row");
   await expect(team.nth(1)).toContainText(late);
   await expect(team.nth(2)).toContainText(theirs);
   await expect(team.nth(2)).toContainText("Overdue");
 });
 
-test("managers and the Owner keep My work and their Work tab as they were", async ({ page, context }) => {
+test("managers and the Owner have My work, and their project's Work tab", async ({ page, context }) => {
   const { project, manager } = await makeTeam();
   for (const who of [manager, await ensureSuperAdmin()]) {
     await signInAs(context, who);
@@ -122,10 +122,7 @@ test("managers and the Owner keep My work and their Work tab as they were", asyn
     await expect((await openMenu(page)).getByRole("link", { name: "My work" })).toHaveAttribute("href", "/work");
     await page.goto("/work");
     await expect(page.getByRole("heading", { name: "My work", level: 1 })).toBeVisible();
-    await expect(myWorkTabs(page)).toHaveText([/^Asked of me/, /^I asked/, /^Blockers/, "My to-dos"]);
-    await page.goto("/work?tab=blockers");
-    await expect(page).toHaveURL("/work?tab=blockers");
-    await expect(page.getByRole("heading", { name: "Open blockers in my projects" })).toBeVisible();
+    await expect(myWorkTabs(page)).toHaveText([/^Work items \(\d+\)$/, "My to-dos"]);
     await page.goto("/work?tab=to-dos");
     await expect(page).toHaveURL("/work?tab=to-dos");
     await page.goto("/to-dos");
@@ -160,37 +157,95 @@ test("links from Home, the bell, an item's page and Catch-up land on the right s
   await page.goto(`/work/${item}`);
   await expect(back).toHaveAttribute("href", "/my/project/work#i-asked");
 
-  // A blocker, from the bell and Catch-up, opens Blockers.
-  const what = named("Projector");
-  await page.goto("/my/project/work");
-  await page.getByRole("button", { name: "Raise a blocker" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("What is blocked?").fill(what);
-  await dialog.getByLabel("Why?").fill("The bulb is out");
-  await dialog.getByRole("button", { name: "Raise blocker" }).click();
-  await expect(page.getByRole("heading", { name: what })).toBeVisible();
-  await expect(back).toHaveAttribute("href", "/my/project/work#blockers");
-  const address = page.url();
-
-  await signInAs(context, asker);
-  await page.goto(address);
-  await page.getByRole("button", { name: "I'm on it" }).click();
-  await page.getByRole("button", { name: "Mark done" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Mark done" }).click();
-  await expect(page.getByText("Marked done")).toBeVisible();
-
-  await signInAs(context, doer, crypto.randomUUID());
-  await page.goto("/time");
-  if (!(await panel.isVisible())) await page.getByRole("button", { name: /^Needs your attention/ }).click();
-  const news = panel.getByRole("region", { name: "New for you" }).getByRole("link", { name: new RegExp(what) });
-  await expect(news).toHaveAttribute("href", "/my/project/work#blockers");
-  await news.click();
-  await expect(page).toHaveURL("/my/project/work#blockers");
-  await expect(page.getByRole("table", { name: "Resolved blockers" })).toContainText(what);
-
+  // Catch-up opens the item itself.
   await page.goto("/catch-up");
-  const since = page.getByRole("region", { name: "Since you last looked" }).getByRole("link", { name: new RegExp(what) }).first();
-  await expect(since).toHaveAttribute("href", "/my/project/work#blockers");
-  await since.click();
-  await expect(page).toHaveURL("/my/project/work#blockers");
+  await page.getByRole("region", { name: "Since you last looked" }).getByRole("link", { name: new RegExp(late) }).first().click();
+  await expect(page).toHaveURL(`/work/${item}`);
 });
+
+const computer = { viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false };
+for (const [device, options] of [["a phone", {}], ["a computer", computer]] as const) {
+  test.describe(`on ${device}`, () => {
+    test.use(options);
+
+    test("My work lists each item once, for a manager and the Owner, with several overdue ones as one line on Home", async ({ page, context }) => {
+      const { project, asker, doer, other, manager } = await makeTeam();
+      const [own, first, both, later] = [named("Own task"), named("First late"), named("Asked and late"), named("Later task")];
+      await ask(project, asker, manager, own, -1);
+      await ask(project, asker, doer, first, -5);
+      await ask(project, manager, other, both, -2);
+      await ask(project, manager, doer, later, 4);
+
+      await signInAs(context, manager, crypto.randomUUID());
+      await page.goto("/");
+      // What the manager does themselves keeps its own row; the two others are one.
+      const needs = page.getByRole("region", { name: "Needs you" });
+      await expect(needs).toContainText(own);
+      await expect(needs).not.toContainText(first);
+      await expect(needs).not.toContainText(both);
+      const line = needs.getByRole("listitem").filter({ hasText: "2 overdue work items" });
+      await expect(line).toContainText("The oldest by 5 days");
+      await expect(line.getByRole("button", { name: "Hide until tomorrow" })).toHaveCount(0);
+      // The bell and the tab title say as many as there are rows.
+      const bell = page.getByRole("button", { name: /^Needs your attention/ });
+      await bell.click();
+      const rows = await page.getByRole("dialog").getByRole("listitem").count();
+      await expect(page).toHaveTitle(new RegExp(`^\\(${rows}\\) `));
+      await page.keyboard.press("Escape");
+      await expect(bell).toHaveAccessibleName(`Needs your attention: ${rows}`);
+      await expectNoSidewaysScroll(page);
+      await line.getByRole("link").click();
+      await expect(page).toHaveURL("/work");
+
+      await expect(myWorkTabs(page)).toHaveText(["Work items (4)", "My to-dos"]);
+      const table = page.getByRole("table", { name: "Work items", exact: true });
+      const row = table.getByRole("row");
+      await expect(row).toHaveCount(5);
+      for (const [index, [title, asked, assigned, state]] of [
+        [first, "", "", "Overdue by 5 days"], [both, "You", "", "Overdue by 2 days"], [own, "", "You", "Overdue by 1 day"], [later, "You", "", "Open"],
+      ].entries()) {
+        await expect(row.nth(index + 1)).toContainText(title);
+        await expect(row.nth(index + 1)).toContainText(state);
+        if (asked) await expect(row.nth(index + 1).getByRole("cell").nth(0)).toContainText(asked);
+        if (assigned) await expect(row.nth(index + 1).getByRole("cell").nth(1)).toContainText(assigned);
+      }
+      await expect(page.getByRole("button", { name: "Raise a blocker" })).toHaveCount(0);
+      await expect(page.getByText("Need an answer? Mention someone in Messages. Need something done by a date? Make a work item.")).toBeVisible();
+      await expectNoSidewaysScroll(page);
+      // One button for the whole list.
+      await page.getByRole("button", { name: "Mark all as read" }).click();
+      await expect(table.getByText("Unread:")).toHaveCount(0);
+
+      // The Owner sees every project's, among other tests' data.
+      await signInAs(context, await ensureSuperAdmin());
+      await page.goto("/work");
+      for (const title of [first, both]) await expect(table.getByRole("link", { name: new RegExp(title) })).toHaveCount(1);
+      await expect(table.getByRole("link", { name: new RegExp(later) })).toHaveCount(0);
+      await expectNoSidewaysScroll(page);
+
+      // Nothing open.
+      await signInAs(context, await createUserWithRole("admin"));
+      await page.goto("/work");
+      await expect(page.getByText("No open work items. Press New work item to ask someone for something.")).toBeVisible();
+    });
+
+    test("old addresses open the list, or an employee's Work tab, which has no blockers", async ({ page, context }) => {
+      const { manager, asker } = await makeTeam();
+      const old = ["/work/blockers/3f0c2f0e-0000-4000-8000-000000000000", "/work?tab=asked-of-me", "/work?tab=i-asked", "/work?tab=blockers"];
+      for (const who of [manager, await ensureSuperAdmin()]) {
+        await signInAs(context, who);
+        for (const address of old) {
+          await page.goto(address);
+          await expect(page.getByRole("heading", { name: "My work", level: 1 })).toBeVisible();
+          await expect(myWorkTabs(page).nth(0), address).toHaveAttribute("aria-current", "page");
+        }
+      }
+      await signInAs(context, asker);
+      await page.goto(old[0]);
+      await expect(page).toHaveURL("/my/project/work#waiting-on-me");
+      await expect(sectionsOf(page)).toHaveText(["Waiting on me (0)", "I asked (0)", "History (0)"]);
+      await expect(page.getByText(/blocker/i)).toHaveCount(0);
+      await expectNoSidewaysScroll(page);
+    });
+  });
+}

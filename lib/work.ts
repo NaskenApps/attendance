@@ -18,7 +18,6 @@ export type WorkItem = {
   due_on: string;
   state: WorkState;
   decline_reason: string | null;
-  blocker_id: string | null;
   created_at: string;
   updated_at: string;
   closed_at: string | null;
@@ -36,42 +35,14 @@ export type WorkEvent = {
 };
 export type WorkItemDetails = WorkItem & { can_update: boolean; can_change_state: boolean; can_reassign: boolean; events: WorkEvent[] };
 
-export type Blocker = {
-  id: string;
-  project_id: string;
-  project: string;
-  what: string;
-  why: string;
-  raised_by: string;
-  raiser: string;
-  unblocker_id: string | null;
-  unblocker: string | null;
-  blocked_item_id: string | null;
-  blocked_item: string | null;
-  taken_by: string | null;
-  taker: string | null;
-  taken_at: string | null;
-  resolved_at: string | null;
-  resolver: string | null;
-  resolution_note: string | null;
-  created_at: string;
-};
-export type BlockerDetails = Blocker & {
-  can_take: boolean;
-  can_resolve: boolean;
-  taken_item_id: string | null;
-  events: { at: string; kind: "raised" | "taken" | "released" | "resolved" | "reopened"; note: string | null; actor: string | null }[];
-};
-
-export type MyWork = { assigned: WorkItem[]; escalated: WorkItem[]; waiting_on: WorkItem[]; blockers: Blocker[] };
-export type ProjectWork = { open: WorkItem[]; blockers: Blocker[]; resolved: Blocker[] };
+export type MyWork = { assigned: WorkItem[]; escalated: WorkItem[]; waiting_on: WorkItem[] };
+export type ProjectWork = { open: WorkItem[] };
 
 export type CatchUpEntry = {
   id: string;
   at: string;
-  kind: "item_created" | "item_done" | "item_declined" | "item_escalated" | "item_overdue" | "blocker_raised" | "blocker_taken" | "blocker_resolved";
-  item_id?: string;
-  blocker_id?: string;
+  kind: "item_created" | "item_done" | "item_declined" | "item_escalated" | "item_overdue";
+  item_id: string;
   title: string;
   project: string;
   note?: string | null;
@@ -119,12 +90,6 @@ export function describeEntry(entry: CatchUpEntry) {
       return `Overdue, with ${entry.assignee}: ${entry.title}`;
     case "item_escalated":
       return `Escalated to managers, ${plural(entry.days_overdue ?? 0, "day")} overdue, with ${entry.assignee}: ${entry.title}`;
-    case "blocker_raised":
-      return `${entry.actor} raised a blocker: ${entry.title}`;
-    case "blocker_taken":
-      return `${entry.actor} is on it: ${entry.title}`;
-    case "blocker_resolved":
-      return `${entry.actor} resolved a blocker: ${entry.title}`;
   }
 }
 
@@ -188,14 +153,10 @@ export const employeeWork = {
   history: "/my/project/work#history",
 } as const;
 
-/** Where an employee's team's blockers are: every link to a blocker opens there for them. */
-export const teamBlockers = "/my/project/work#blockers";
-
 /** Where an employee's old My work addresses go: each tab to its section, and to-dos to their own page. */
 export function employeeWorkAddress(query: Record<string, string | string[] | undefined>) {
   if (query.tab === "to-dos") return query.view === "shared" ? "/to-dos/shared" : "/to-dos";
   if (query.tab === "i-asked") return employeeWork.iAsked;
-  if (query.tab === "blockers") return teamBlockers;
   return employeeWork.waitingOnMe;
 }
 
@@ -210,9 +171,14 @@ export function itemSection(item: Pick<WorkItem, "state" | "assignee_id" | "crea
 /** Overdue first, then as they were. */
 export const overdueFirst = <T extends Pick<WorkItem, "overdue">>(items: T[]) => items.toSorted((a, b) => Number(b.overdue) - Number(a.overdue));
 
-/** Where a link to a blocker goes, for this viewer. */
-export const blockerAddress = (id: string, employee: boolean) => (employee ? teamBlockers : `/work/blockers/${id}`);
+/** Everything My work lists, each item once: one can be both escalated to the viewer and asked by them. Overdue first, then by due date. */
+export function myWorkItems({ assigned, escalated, waiting_on }: MyWork) {
+  const once = new Map([...assigned, ...escalated, ...waiting_on].map((item) => [item.id, item]));
+  return overdueFirst([...once.values()].toSorted((a, b) => a.due_on.localeCompare(b.due_on) || a.created_at.localeCompare(b.created_at)));
+}
 
-/** Where an entry of the catch-up feed opens. */
-export const catchUpAddress = (entry: { item_id?: string | null; blocker_id?: string | null }, employee: boolean) =>
-  entry.item_id ? `/work/${entry.item_id}` : blockerAddress(entry.blocker_id ?? "", employee);
+/** Who asked and who does it, with "You" for the viewer when they are given. */
+export const whoIn = (item: Pick<WorkItem, "created_by" | "creator" | "assignee_id" | "assignee">, me?: string) => ({
+  asker: item.created_by === me ? "You" : item.creator,
+  doer: item.assignee_id === me ? "You" : item.assignee,
+});
