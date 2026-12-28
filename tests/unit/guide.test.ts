@@ -76,9 +76,9 @@ describe("who reads which guide page", () => {
     expect(readable(employee)).toEqual(["getting-started", "employees"]);
     expect(readable(lead)).toEqual(["getting-started", "employees", "tech-leads"]);
     expect(readable(manager)).toEqual(["getting-started", "employees", "tech-leads", "managers"]);
-    expect(readable(owner)).toEqual(["getting-started", "employees", "tech-leads", "managers", "owner"]);
+    expect(readable(owner)).toEqual(["getting-started", "employees", "tech-leads", "managers", "ceo"]);
     expect(canReadGuide("nothing", owner)).toBe(false);
-    expect([employee, lead, manager, owner].map(ownGuide)).toEqual(["employees", "tech-leads", "managers", "owner"]);
+    expect([employee, lead, manager, owner].map(ownGuide)).toEqual(["employees", "tech-leads", "managers", "ceo"]);
   });
 
   it("starts each page with a title and a Where things are table, then numbered steps", () => {
@@ -138,7 +138,7 @@ describe("every sidebar item is in the guide", () => {
     check(lead, read("getting-started", "employees", "tech-leads"), "Tech lead");
     check(viewingLead, read("getting-started", "employees", "tech-leads"), "Tech lead with other projects");
     check(manager, read("getting-started", "managers"), "Manager");
-    check(owner, read("getting-started", "managers", "owner"), "Owner");
+    check(owner, read("getting-started", "managers", "ceo"), "CEO");
   });
 });
 

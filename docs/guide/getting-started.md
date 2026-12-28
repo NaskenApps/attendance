@@ -10,7 +10,7 @@ This page is for everyone. The examples use made-up people and projects, such as
 | **My project** | Employees only, shown with your project's name: your project's overview, work, reviews, weekly reports, files and calendar, as tabs. Its **Work** tab is an employee's one place for work. |
 | **Messages** | A channel for each of your projects, and one for everyone. |
 | **My to-dos** | Employees only: your own to-dos, and those others share with you. |
-| **My work** | Managers and the Owner: work items across their projects, and their to-dos. |
+| **My work** | Managers and the CEO: work items across their projects, and their to-dos. |
 | **Calendar** | Your events, your projects' meetings, and **Team day** for everyone's day side by side. For employees it is a tab of their project. |
 | **My time** | Your hours, private to you, and time others chose to share with you. |
 | **Help** | This guide, opened at the page for your role. |
@@ -30,7 +30,7 @@ A new account waits until someone approves it, so that nobody can see a project 
 
 1. Fill in **Full name**, and **Employee ID (optional)** if your company uses one.
 2. Press **Send request**. You see **Request sent, waiting for approval**.
-3. A manager of your project, or the Owner, approves you. Sign in again and the app opens.
+3. A manager of your project, or the CEO, approves you. Sign in again and the app opens.
 
 If you see **Access not approved**, ask your manager. If you see **Access ended**, your last working day has passed.
 
@@ -40,7 +40,7 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 
 1. **Home**, **Messages** and **My time** are there for everyone.
 2. The others depend on your role. An employee has their project, under its own name, with Work, Reviews, Weekly reports and Calendar as its tabs, then **My to-dos**. Managers have **My work**, **Calendar**, **Projects**, **People** and **Reports**.
-3. At the bottom, **Help** opens this guide, and **Send feedback** sends a bug report or an idea to the Owner.
+3. At the bottom, **Help** opens this guide, and **Send feedback** sends a bug report or an idea to the CEO.
 4. Your name opens the account menu: **Settings** and **Sign out**.
 5. The clock is at the top of every page, next to the bell. See [Clock in and out](/knowledge/guide/employees#clock-in-and-out-and-choose-a-project).
 
@@ -60,10 +60,10 @@ The left panel lists the parts of the app you can use. On a phone, press **Open 
 2. Write at the bottom and press Enter to send. Shift and Enter together start a new line.
 3. Type @ and a name to mention someone in the channel. Choose them from the list, or type the full name, the first name or any one word of the name. If it fits several people, the app asks **Who do you mean** before it sends. Mentions of you wait in [Mentions](/messages/mentions), and replies to you show under **New for you** in the bell. Other messages only add to the number beside **Messages**.
 4. Press **…** beside a message to **Reply** to it. In a project's channel, **Make a work item** opens the usual form with the text filled in.
-5. You can **Edit** your own message for 15 minutes, and **Delete** it at any time. Deleting removes the text for good, and the others see **Message deleted**. Managers with **Edit** access can delete any message in their project's channel, and the Owner in **Everyone**.
+5. You can **Edit** your own message for 15 minutes, and **Delete** it at any time. Deleting removes the text for good, and the others see **Message deleted**. Managers with **Edit** access can delete any message in their project's channel, and the CEO in **Everyone**.
 6. If a message says **Not sent**, press **Try again**. It is never sent twice.
 
-Everyone in a channel can read it, including the project's managers and the Owner. If you move to another project or leave, you stop seeing the old channel at once. An archived project's channel can be read, but nobody can write in it.
+Everyone in a channel can read it, including the project's managers and the CEO. If you move to another project or leave, you stop seeing the old channel at once. An archived project's channel can be read, but nobody can write in it.
 
 New messages come in by themselves while you use the page. After 3 minutes without typing, scrolling or moving the mouse, the page stops checking until you do.
 

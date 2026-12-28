@@ -12,7 +12,7 @@ What everyone on a project can do. Start with [Getting started](/knowledge/guide
 | **My to-dos** | Your own to-dos, and those others share with you. |
 | **My time** | Clock in and out and see your hours. Private to you. |
 | **Knowledge** | The company's rules, best practices and how-tos, and your project's own pages. |
-| **Send feedback** | Tell the Owner something is broken, or suggest an idea. |
+| **Send feedback** | Tell the CEO something is broken, or suggest an idea. |
 | **Help** | This guide. |
 | **Settings** | In the account menu: your time zone, emails, theme, tips, sharing and **Connected accounts**. |
 | **Sign out** | In the account menu. |
@@ -41,7 +41,7 @@ Old links to Calendar, Reviews and Weekly reports still work: they open the same
 
 ## Your time is private
 
-1. Only you can see your time. Nobody else in Nasken AI can, not even your manager, your tech lead or the Owner.
+1. Only you can see your time. Nobody else in Nasken AI can, not even your manager, your tech lead or the CEO.
 2. Reports, project pages and weekly reports show no one's hours. Breaks never count as work, and are never shown to anyone.
 3. To share your work time and notes, open [Settings](/settings#sharing-time), or **Share** on one entry in [My time](/time/entries). **Who can see it** starts at **Private (only you)**.
 4. Before you save, the form says exactly who will see it. **My project team** is your tech lead and teammates on your project. **Chosen people** is only the people you tick.

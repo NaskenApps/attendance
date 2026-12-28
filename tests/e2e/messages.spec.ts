@@ -45,7 +45,7 @@ test("two people see each other's messages, edits and deletions without reloadin
   const one = await openAs(browser, priya, "/messages", desktop);
   await one.getByRole("navigation", { name: "Channels" }).getByRole("link", { name }).click();
   await expect(one).toHaveURL(`/messages/${project}`);
-  await expect(one.getByText("Everyone in this channel can read this, including its managers and the Owner.")).toBeVisible();
+  await expect(one.getByText("Everyone in this channel can read this, including its managers and the CEO.")).toBeVisible();
   const two = await openAs(browser, ravi, `/messages/${project}`);
 
   await write(one, "Is the hall booked?");

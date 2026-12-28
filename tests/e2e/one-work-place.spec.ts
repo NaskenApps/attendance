@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { addDays, todayIn } from "@/lib/dates";
 import { expectNoSidewaysScroll, openMenu, signInAs } from "../helpers/browser-session";
 import { addEmployeeRow, addProjectRow, giveAccess } from "../helpers/project-data";
-import { createUserWithRole, createAuthUser, ensureSuperAdmin, sql, uniqueEmail } from "../helpers/database";
+import { apiClient, createUserWithRole, createAuthUser, ensureSuperAdmin, sql, uniqueEmail } from "../helpers/database";
 
 // Other runs share the database, so each name is new.
 const named = (first: string) => `${first} ${Math.random().toString(36).slice(2, 7)}`;
@@ -114,7 +114,7 @@ test("the Work tab has its sections in order, overdue first and marked, and a te
   await expect(team.nth(2)).toContainText("Overdue");
 });
 
-test("managers and the Owner have My work, and their project's Work tab", async ({ page, context }) => {
+test("managers and the CEO have My work, and their project's Work tab", async ({ page, context }) => {
   const { project, manager } = await makeTeam();
   for (const who of [manager, await ensureSuperAdmin()]) {
     await signInAs(context, who);
@@ -168,10 +168,15 @@ for (const [device, options] of [["a phone", {}], ["a computer", computer]] as c
   test.describe(`on ${device}`, () => {
     test.use(options);
 
-    test("My work lists each item once, for a manager and the Owner, with several overdue ones as one line on Home", async ({ page, context }) => {
+    test("My work lists each item once, for a manager and the CEO, with several overdue ones as one line on Home", async ({ page, context }) => {
       const { project, asker, doer, other, manager } = await makeTeam();
       const [own, first, both, later] = [named("Own task"), named("First late"), named("Asked and late"), named("Later task")];
-      await ask(project, asker, manager, own, -1);
+      // What came before a first visit is never unread.
+      await apiClient(manager).rpc("my_attention", { p_github: false });
+      // Asked through the app, so it is news for the manager.
+      const { data: asked, error } = await apiClient(asker).rpc("create_work_item", { p_project_id: project, p_title: own, p_details: "", p_assignee_id: manager, p_due_on: today });
+      expect(error).toBeNull();
+      await sql("update public.work_items set due_on = $2 where id = $1", [asked, addDays(today, -1)]);
       await ask(project, asker, doer, first, -5);
       await ask(project, manager, other, both, -2);
       await ask(project, manager, doer, later, 4);
@@ -201,12 +206,12 @@ for (const [device, options] of [["a phone", {}], ["a computer", computer]] as c
       const table = page.getByRole("table", { name: "Work items", exact: true });
       const row = table.getByRole("row");
       await expect(row).toHaveCount(5);
-      for (const [index, [title, asked, assigned, state]] of [
+      for (const [index, [title, askedBy, assigned, state]] of [
         [first, "", "", "Overdue by 5 days"], [both, "You", "", "Overdue by 2 days"], [own, "", "You", "Overdue by 1 day"], [later, "You", "", "Open"],
       ].entries()) {
         await expect(row.nth(index + 1)).toContainText(title);
         await expect(row.nth(index + 1)).toContainText(state);
-        if (asked) await expect(row.nth(index + 1).getByRole("cell").nth(0)).toContainText(asked);
+        if (askedBy) await expect(row.nth(index + 1).getByRole("cell").nth(0)).toContainText(askedBy);
         if (assigned) await expect(row.nth(index + 1).getByRole("cell").nth(1)).toContainText(assigned);
       }
       await expect(page.getByRole("button", { name: "Raise a blocker" })).toHaveCount(0);
@@ -216,7 +221,7 @@ for (const [device, options] of [["a phone", {}], ["a computer", computer]] as c
       await page.getByRole("button", { name: "Mark all as read" }).click();
       await expect(table.getByText("Unread:")).toHaveCount(0);
 
-      // The Owner sees every project's, among other tests' data.
+      // The CEO sees every project's, among other tests' data.
       await signInAs(context, await ensureSuperAdmin());
       await page.goto("/work");
       for (const title of [first, both]) await expect(table.getByRole("link", { name: new RegExp(title) })).toHaveCount(1);

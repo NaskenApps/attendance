@@ -71,7 +71,7 @@ Do this straight after the switch. Everyone has to sign in once more.
 First, sign-in and access. If any of these fails, go back at once.
 
 - [ ] The `vercel.app` address leads to `attendance.nasken.ai`, and signing in from there works
-- [ ] The owner signs in and sees **Owner** and **Managers**
+- [ ] The CEO signs in and sees **CEO** and **Managers**
 - [ ] A manager sees only their projects, and starts and finishes a meeting in a test project
 - [ ] An employee sees only their own attendance, saves a report and clocks in and out
 - [ ] A new Google account gets the waiting page

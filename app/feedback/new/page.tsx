@@ -14,7 +14,7 @@ export default async function NewFeedbackPage({ searchParams }: PageProps<"/feed
   await requireMember();
   const query = await searchParams;
   const sent = z.uuid().safeParse(query.sent);
-  const owner = (await getOwnerName()) || "the owner";
+  const owner = (await getOwnerName()) || "the CEO";
   if (sent.success) {
     return (
       <div className="max-w-xl space-y-4">

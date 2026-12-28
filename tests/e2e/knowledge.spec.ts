@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { choose, expectNoSidewaysScroll, openFromMenu, openMenu, signInAs } from "../helpers/browser-session";
 import { addEmployeeRow, addProjectRow, giveAccess } from "../helpers/project-data";
-import { createAuthUser, createUserWithRole, uniqueEmail } from "../helpers/database";
+import { createAuthUser, createUserWithRole, ensureSuperAdmin, uniqueEmail } from "../helpers/database";
 
 test("a manager publishes required reading; an employee confirms it and suggests an edit", async ({ page, context }) => {
   const run = Math.random().toString(36).slice(2, 7);
@@ -98,7 +98,7 @@ test("the guide shows each person the pages for their role and below", async ({ 
   await expect(page.getByText(/^Last updated /)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Other guide pages" }).getByRole("link")).toHaveText(["Getting started"]);
   // The page streams behind a loading state, so the refusal shows as the not-found page, not a 404 status.
-  for (const [slug, title] of [["managers", "For managers"], ["owner", "For the Owner"], ["tech-leads", "For tech leads"]]) {
+  for (const [slug, title] of [["managers", "For managers"], ["ceo", "For the CEO"], ["tech-leads", "For tech leads"]]) {
     await page.goto(`/knowledge/guide/${slug}`);
     await expect(page.getByText("This page could not be found.")).toBeVisible();
     await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
@@ -111,4 +111,17 @@ test("the guide shows each person the pages for their role and below", async ({ 
   await panel.getByRole("link", { name: "Open the whole guide" }).click();
   await expect(page).toHaveURL(/\/knowledge\/guide\/employees#see-your-attendance$/);
   await expect(page.getByRole("heading", { name: "See your attendance" })).toBeVisible();
+});
+
+test("the CEO is called that in the menu, Settings and Managers, and the guide's old address keeps its section", async ({ page, context }) => {
+  await signInAs(context, await ensureSuperAdmin());
+  await page.goto("/knowledge/guide/owner#managers");
+  await expect(page).toHaveURL("/knowledge/guide/ceo#managers");
+  await expect(page.getByRole("heading", { name: "For the CEO", level: 1 })).toBeVisible();
+  await openMenu(page);
+  await expect(page.getByRole("button", { name: /Account menu/ })).toContainText("CEO");
+  await page.goto("/settings");
+  await expect(page.locator("main").getByText("CEO", { exact: true }).first()).toBeVisible();
+  await page.goto("/managers?tab=current");
+  await expect(page.locator("main").getByText("CEO, permanent").first()).toBeAttached();
 });

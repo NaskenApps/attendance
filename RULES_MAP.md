@@ -10,7 +10,7 @@ How a rule is enforced has not changed: the app sends each request as the signed
 | --- | --- | --- |
 | Google is the only way in | Better Auth with Google as its only provider (`lib/sign-in.ts`). One address is open, `/api/auth/callback/google` | `tests/db/sign-in.test.ts` |
 | An account counts only if Google verified the email and it has no password | Same function, `private.has_verified_google`, reading the new sign-in tables | `sign-in`, `profiles` |
-| A new account gets a waiting profile, and the owner's address becomes owner | Same function and triggers, now on `login."user"` and `login.account` | `sign-in`, `profiles` |
+| A new account gets a waiting profile, and the account with the CEO's address becomes the CEO | Same function and triggers, now on `login."user"` and `login.account` | `sign-in`, `profiles` |
 | Access is checked again at every sign-in, so a changed address ends it | Same: every sign-in updates the account, which runs the triggers | `sign-in`, `employee-accounts` |
 | Another Google account with the same address does not open an old account | Account linking is off | `sign-in` |
 | Someone erased can never sign in as that account again | `private.erase_person` deletes their Google link and sessions | `leavers` |
@@ -37,11 +37,11 @@ On Supabase these needed no rule, because the secret key skipped them all.
 
 | What | Who | Function |
 | --- | --- | --- |
-| Read a project's channel, see who is in it, mark it read | Whoever `private.reads_knowledge` lets in: people who work on the project, its managers and the owner. Not a tech lead who only views it | `channel_messages`, `message_changes`, `channel_people`, `mark_messages_read` |
+| Read a project's channel, see who is in it, mark it read | Whoever `private.reads_knowledge` lets in: people who work on the project, its managers and the CEO. Not a tech lead who only views it | `channel_messages`, `message_changes`, `channel_people`, `mark_messages_read` |
 | Read "Everyone" | Every member | the same |
 | Write | The same people, 20 messages a minute each, and not once the project is archived | `send_message` |
 | Change a message | Its author, for 15 minutes, while they are in the channel and the project isn't archived | `edit_message` |
-| Delete a message | Its author, or whoever can manage the project (in "Everyone", the owner). The text is removed | `delete_message` |
+| Delete a message | Its author, or whoever can manage the project (in "Everyone", the CEO). The text is removed | `delete_message` |
 | Mention someone | Only people in the channel: `private.is_in_channel`, the same rule for another person | `send_message`, `edit_message` |
 | List channels and count unread messages | Everyone, for their own channels | `my_channels`, `my_attention` |
 
@@ -51,7 +51,7 @@ On Supabase these needed no rule, because the secret key skipped them all.
 
 | What | Who | Function |
 | --- | --- | --- |
-| Read the messages that mention someone, and where each stands | Only the person mentioned, not the owner either, and only in channels they can read now | `my_mentions`, `my_attention` |
+| Read the messages that mention someone, and where each stands | Only the person mentioned, not the CEO either, and only in channels they can read now | `my_mentions`, `my_attention` |
 | Mark one as done, or move it back | Only the person mentioned, while they can read it. To anyone else there is no such message | `mark_mention` |
 
 ## Added for notifications
@@ -66,7 +66,7 @@ On Supabase these needed no rule, because the secret key skipped them all.
 
 ## Rules on tables
 
-Tested through the API in `tests/db/`, most of all in `permissions.test.ts`, `access.test.ts` and `sharing.test.ts`.
+Tested through the API in `tests/db/`, most of all in `permissions.test.ts`, `access.test.ts` and `sharing.test.ts`. The old rules are quoted by their names in the database, where "the owner" is the CEO (`super_admin`).
 
 | Table | Action | Old rule | New enforcement |
 | --- | --- | --- | --- |

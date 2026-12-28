@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
       { source: "/my/reports/:path*", destination: "/my/project/reports/:path*", permanent: false },
       // The app no longer has blockers. My work sends an employee on to their project's Work tab.
       { source: "/work/blockers/:path*", destination: "/work", permanent: false },
+      // The browser keeps the #section.
+      { source: "/knowledge/guide/owner", destination: "/knowledge/guide/ceo", permanent: false },
       { source: "/admins/:path*", destination: "/managers/:path*", permanent: false },
       // Reports had a Time tab. Time is private to each person now.
       { source: "/reports/time", destination: "/reports", permanent: false },

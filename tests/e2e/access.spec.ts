@@ -64,7 +64,7 @@ test("a manager without projects is told to ask, and cannot open the manager pag
   await signInAs(context, await createUserWithRole("admin"));
   for (const path of ["/projects", "/employees", "/reports"]) {
     await page.goto(path);
-    await expect(page.getByText("You don't have access to any projects yet. Ask the owner.")).toBeVisible();
+    await expect(page.getByText("You don't have access to any projects yet. Ask the CEO.")).toBeVisible();
   }
   for (const path of ["/managers", "/managers/access", "/managers/audit", "/settings/audit", "/managers/requests", "/projects/new"]) {
     await page.goto(path);

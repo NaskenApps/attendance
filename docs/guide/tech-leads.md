@@ -1,13 +1,13 @@
 # For tech leads
 
-A tech lead is an employee who also helps run their own project. The Owner chooses tech leads and gives each one **View** or **Edit** access.
+A tech lead is an employee who also helps run their own project. The CEO chooses tech leads and gives each one **View** or **Edit** access.
 
 ## Where things are
 
 | Item | What it's for |
 | --- | --- |
 | **My project** | Shown with your project's name, as for every employee. As a tech lead, its tabs also include your level's: **Meetings**, **People** and **Project reports**, and with **Edit** also **Email** and **Settings**. |
-| **View only** | Under your project's item, smaller: each other project the Owner lets you view. |
+| **View only** | Under your project's item, smaller: each other project the CEO lets you view. |
 
 Your project's **Work** tab is your one place for work, as for every employee. As a tech lead it also has **Team's open items** after **I asked**: every other open item in the project, overdue first. Your own to-dos are under **My to-dos**.
 
@@ -34,7 +34,7 @@ With **Edit** access you can also:
 
 ## Other projects you can view
 
-The Owner can let you view other projects too. Only the Owner can give or remove this, and only **View**.
+The CEO can let you view other projects too. Only the CEO can give or remove this, and only **View**.
 
 1. In the left panel, under your project's item, choose a project marked **View only**. The same label shows beside its name.
 2. You can read its **Overview**, **Meetings**, **People**, **Reports** and **Files**, as a manager with **View** access can.
@@ -44,7 +44,7 @@ The Owner can let you view other projects too. Only the Owner can give or remove
 
 ## What you can't change
 
-1. You can't see other projects, unless the Owner lets you view them.
-2. You can't choose tech leads or change anyone's access. Only the Owner can.
-3. You can't approve new managers or see the Owner's pages.
-4. Company-wide Knowledge pages are published by managers and the Owner.
+1. You can't see other projects, unless the CEO lets you view them.
+2. You can't choose tech leads or change anyone's access. Only the CEO can.
+3. You can't approve new managers or see the CEO's pages.
+4. Company-wide Knowledge pages are published by managers and the CEO.

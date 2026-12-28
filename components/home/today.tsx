@@ -16,7 +16,7 @@ export async function TodayForManagers({ owner }: { owner: boolean }) {
   const [{ projects }, { timezone }] = await Promise.all([getProjectsOverview(false), getMyToday()]);
   const due = projects.filter((project) => project.today || project.unrecorded);
   // The Owner starts projects; a manager waits to be given one.
-  const none = projects.length === 0 ? (owner ? "No projects yet. Start one from Projects." : "You don't have access to any projects yet. Ask the owner.") : null;
+  const none = projects.length === 0 ? (owner ? "No projects yet. Start one from Projects." : "You don't have access to any projects yet. Ask the CEO.") : null;
   return (
     <HomeSection id="today" title="Today" empty={none ?? (due.length === 0 ? "No meetings today in your projects." : null)}>
       <ul className="divide-y border-y">

@@ -63,7 +63,7 @@ export function MessageBody({ message, channel, me, compact, timeZone, onOpenRep
 export function WhoReads({ id }: { id: string }) {
   return (
     <p id={id} className="text-xs text-muted-foreground">
-      Everyone in this channel can read this, including its managers and the Owner.
+      Everyone in this channel can read this, including its managers and the CEO.
     </p>
   );
 }

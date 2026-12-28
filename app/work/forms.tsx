@@ -41,7 +41,7 @@ export function WorkItemDialog({ projects, initial, ...dialog }: { projects: Ask
     <FormDialog
       {...dialog}
       title="Ask someone for something"
-      description="They see it in Catch-up and in their own list. If it isn't done or declined by the due date, the project's managers and the owner see it as overdue."
+      description="They see it in Catch-up and in their own list. If it isn't done or declined by the due date, the project's managers and the CEO see it as overdue."
     >
       {(close) => <ItemForm projects={projects} initial={initial} onDone={close} />}
     </FormDialog>

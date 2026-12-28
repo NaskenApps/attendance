@@ -78,7 +78,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
     return (
       <Page title="Request received, waiting for approval">
         <p className="break-words text-muted-foreground">
-          You are signed in as {email}. You can use the app once the owner approves you. Tell them who you are:
+          You are signed in as {email}. You can use the app once the CEO approves you. Tell them who you are:
         </p>
         <RequestForm
           initial={{

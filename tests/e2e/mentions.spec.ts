@@ -86,7 +86,7 @@ for (const [device, options] of Object.entries(devices)) {
     expect(asked).toEqual([]);
 
     await row(page, id).getByRole("button", { name: "Reply to Ravi Sample" }).click();
-    await expect(row(page, id)).toContainText("Everyone in this channel can read this, including its managers and the Owner.");
+    await expect(row(page, id)).toContainText("Everyone in this channel can read this, including its managers and the CEO.");
     const answer = page.getByLabel(`Reply to Ravi Sample in ${name}`);
     await expect(answer).toBeFocused();
     await answer.pressSequentially("Yes @RAVI, today");

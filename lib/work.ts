@@ -107,7 +107,7 @@ export function describeEvent(event: WorkEvent) {
     case "cancelled":
       return `${event.actor} cancelled it`;
     case "escalated":
-      return "Escalated to the project's managers and the owner, because it was overdue";
+      return "Escalated to the project's managers and the CEO, because it was overdue";
     case "returned":
       return `Given back to ${event.assignee}`;
   }
