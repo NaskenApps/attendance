@@ -66,32 +66,6 @@ test("ask, finish, and see it on Home and the project's Work tab", async ({ page
   await expect(page.getByRole("table", { name: "Overdue work items" })).toContainText("Overdue by 3 days");
   await expect(page.getByRole("table", { name: "Work item history" })).toContainText(title);
   await page.goto("/work");
-  await expect(page.getByRole("table", { name: "Escalated to me" })).toContainText(late);
+  await expect(page.getByRole("table", { name: "Work items", exact: true })).toContainText(late);
   await expectNoSidewaysScroll(page);
-});
-
-test("a blocker resolves when the person on it finishes", async ({ page, context }) => {
-  const { asker, doer } = await makeTeam();
-  const what = named("Projector");
-
-  await signInAs(context, asker);
-  await page.goto("/my/project/work");
-  await page.getByRole("button", { name: "Raise a blocker" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("What is blocked?").fill(what);
-  await dialog.getByLabel("Why?").fill("The bulb is out");
-  await dialog.getByRole("button", { name: "Raise blocker" }).click();
-  await expect(page.getByRole("heading", { name: what })).toBeVisible();
-  const address = page.url();
-
-  await signInAs(context, doer);
-  await page.goto(address);
-  await page.getByRole("button", { name: "I'm on it" }).click();
-  await expect(page.getByRole("heading", { name: `Unblock: ${what}` })).toBeVisible();
-  await page.getByRole("button", { name: "Mark done" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Mark done" }).click();
-  await expect(page.getByText("Marked done")).toBeVisible();
-  await page.goto(address);
-  await expect(page.getByText(/^Resolved by (?!finishing)/)).toBeVisible();
-  await expect(page.getByText("Resolved by finishing the linked work item")).toBeVisible();
 });

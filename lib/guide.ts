@@ -9,7 +9,7 @@ export const guidePages = [
   { slug: "employees", title: "For employees", level: "employee", file: "employees.md" },
   { slug: "tech-leads", title: "For tech leads", level: "lead", file: "tech-leads.md" },
   { slug: "managers", title: "For managers", level: "manager", file: "managers.md" },
-  { slug: "owner", title: "For the Owner", level: "owner", file: "owner.md" },
+  { slug: "ceo", title: "For the CEO", level: "owner", file: "ceo.md" },
 ] as const satisfies readonly { slug: string; title: string; level: GuideLevel; file: string }[];
 export type GuideSlug = (typeof guidePages)[number]["slug"];
 
@@ -30,7 +30,7 @@ export const guideFor = (viewer: GuideViewer) => guidePages.filter(({ level }) =
 
 /** The page "How to use this app" opens: the one for the viewer's own role. */
 export function ownGuide(viewer: GuideViewer): GuideSlug {
-  return ({ everyone: "getting-started", employee: "employees", lead: "tech-leads", manager: "managers", owner: "owner" } as const)[guideLevel(viewer)];
+  return ({ everyone: "getting-started", employee: "employees", lead: "tech-leads", manager: "managers", owner: "ceo" } as const)[guideLevel(viewer)];
 }
 
 /** The guide section each page's "?" button opens, by page. Tested to point at real headings. */
@@ -49,14 +49,14 @@ export const howTo = {
   myProject: "/knowledge/guide/employees#your-project",
   knowledge: "/knowledge/guide/employees#read-knowledge-and-confirm-required-pages",
   sendFeedback: "/knowledge/guide/employees#send-feedback",
-  feedbackInbox: "/knowledge/guide/owner#the-feedback-inbox",
+  feedbackInbox: "/knowledge/guide/ceo#the-feedback-inbox",
   projects: "/knowledge/guide/managers#where-things-are",
   leadProject: "/knowledge/guide/tech-leads#what-you-can-see",
   projectSettings: "/knowledge/guide/managers#project-settings",
   projectWork: "/knowledge/guide/managers#the-work-tab",
   projectReviews: "/knowledge/guide/managers#reviews",
   people: "/knowledge/guide/managers#add-people",
-  managers: "/knowledge/guide/owner#managers",
+  managers: "/knowledge/guide/ceo#managers",
   reports: "/knowledge/guide/managers#reports-and-exports",
 } as const;
 export type HelpPart = keyof typeof howTo;

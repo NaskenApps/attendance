@@ -8,7 +8,7 @@ import { ProjectWorkBoard } from "./board";
 
 export const metadata: Metadata = { title: "Work" };
 
-/** The project's open and overdue items, its blockers, and the whole history with filters. */
+/** The project's open and overdue items, and the whole history with filters. */
 export default async function ProjectWorkPage({ params, searchParams }: PageProps<"/projects/[projectId]/work">) {
   await requireProjectViewer();
   const project = await getProject((await params).projectId);

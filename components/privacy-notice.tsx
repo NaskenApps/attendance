@@ -50,18 +50,17 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             <strong>To-dos:</strong> the title, notes, due date, project and sharing of each one, and when it was done. Deleting one removes it for good.
           </li>
           <li>
-            <strong>Work items and blockers:</strong> who asked whom for what in a project, the due date, every update and change
-            of state with who made it and when, and blockers with who raised, took and resolved them. They are never deleted. An
-            item is seen by the person who asked, the person asked, people who can edit the project, and its managers and the
-            owner. Everyone in a project sees its blockers. When someone leaves, the items they were asked for go back to whoever
+            <strong>Work items:</strong> who asked whom for what in a project, the due date, and every update and change of state with
+            who made it and when. They are never deleted. An item is seen by the person who asked, the person asked, people who can
+            edit the project, and its managers and the CEO. When someone leaves, the items they were asked for go back to whoever
             asked.
           </li>
           <li>
             <strong>Feedback:</strong> what you send with &ldquo;Send feedback&rdquo;: its type, title, details, how much it affects
             your work, the page you came from (the path only), the app version, your time zone, your browser and system in a few
-            words, and a screenshot if you add one. Only you and the owner can read it; the screenshot is kept in private storage
+            words, and a screenshot if you add one. Only you and the CEO can read it; the screenshot is kept in private storage
             and shown through links that expire after five minutes. Replies and status changes are kept with who made them and
-            when. Nothing is deleted, and after you leave your requests stay with the owner.
+            when. Nothing is deleted, and after you leave your requests stay with the CEO.
           </li>
           <li>
             <strong>Knowledge:</strong> every published version of each page with who wrote and published it and when, drafts and
@@ -73,7 +72,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             <strong>Messages:</strong> what you write in a project&apos;s channel or in Everyone, when, who you mention or answer, and whether you
             changed it. For each channel, the last message you have read, which nobody else can see. For
             messages that mention you, which ones you marked as done or moved back to waiting, and when; only you see that. Everyone in the channel can read
-            your messages: the people who work on the project, its managers and the owner, and in Everyone all members. Deleting
+            your messages: the people who work on the project, its managers and the CEO, and in Everyone all members. Deleting
             a message removes its text for good, and leaves a line saying that a message was deleted.
           </li>
           <li>
@@ -111,11 +110,11 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
         <Heading>Who can see it</Heading>
         <ul>
           <li>
-            Approved managers can see only the projects the owner gave them: their employees, meetings, notes, attendance and submitted weekly
+            Approved managers can see only the projects the CEO gave them: their employees, meetings, notes, attendance and submitted weekly
             reports with their GitHub activity. They can see that a draft exists, but not what it says.
           </li>
           <li>
-            The owner can make an employee the tech lead of their project. A tech lead sees that project as its
+            The CEO can make an employee the tech lead of their project. A tech lead sees that project as its
             managers do, including teammates&apos; attendance, weekly reports, and notes about them. They cannot see requests to join.
           </li>
           <li>
@@ -124,7 +123,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
             their attendance or reports from before.
           </li>
           <li>Managers who can edit a project can also see requests from people asking to join it.</li>
-          <li>The owner can see every project, requests for manager access and the activity log.</li>
+          <li>The CEO can see every project, requests for manager access and the activity log.</li>
           <li>
             Employees can sign in and see only their own record: name, employee ID, email, start date, project name,
             description and schedule, the meetings they attended and missed, and their own weekly reports and GitHub activity, in every project they have been on. They can change their own name. They
@@ -155,7 +154,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
 
         <Heading>Who can see time, to-dos and events</Heading>
         <p>
-          Time is private to each person. Nobody else sees it, not their manager, their tech lead or the owner, unless the person
+          Time is private to each person. Nobody else sees it, not their manager, their tech lead or the CEO, unless the person
           shares it: not in reports, on project pages, on weekly reports or when they leave. Every to-do and calendar event is the
           same. Putting a to-do or event on a project doesn&apos;t share it. Everyone has one setting for each of time, to-dos and events, and can give a
           single item a setting of its own:
@@ -166,7 +165,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
           </li>
           <li>
             <strong>My project team:</strong> for time, the people on the project you are on now, its tech lead among them. For to-dos and
-            events, also its managers and the owner. If you move, it means your new team.
+            events, also its managers and the CEO. If you move, it means your new team.
           </li>
           <li>
             <strong>Chosen people:</strong> only the people you pick, for as long as they have access to this app.
@@ -210,9 +209,9 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
           Resend handles the address and the text of each email. The emails have no tracking.
         </p>
         <ul>
-          <li>The owner is told the name and email of anyone new who asks for access.</li>
+          <li>The CEO is told the name and email of anyone new who asks for access.</li>
           <li>
-            Once a week, the owner and the managers of a project get its weekly reports: who submitted on time, late or not at all, what
+            Once a week, the CEO and the managers of a project get its weekly reports: who submitted on time, late or not at all, what
             each person wrote, and the AI summary of their GitHub activity if there is one. If the project shares reports
             with the team, its employees get the same email without the GitHub summary.
           </li>
@@ -234,7 +233,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
         <p>
           Managers can email a project&apos;s team from the site. Those emails, and the replies to them, are recorded: who
           wrote to whom, when, the subject, the names of attachments and whether it was delivered. A reply is forwarded in
-          full to the manager who started the conversation, or to the owner if that person has left the project. The
+          full to the manager who started the conversation, or to the CEO if that person has left the project. The
           manager&apos;s answer goes back through the site, and is recorded and sent on in the same way. A manager can also copy
           the site on an email they start in Gmail, to record it. Message text and
           attachments aren&apos;t kept on the site. Resend keeps its own copy for up to 30 days. Only managers who can edit the
@@ -261,11 +260,11 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
           When someone leaves, a manager marks their last working day. From the day after they can no longer sign in, and
           nobody can open what they kept private. Everything else they did stays, with their name, so that project history
           and letters about their work stay right: attendance, reports, time, pull requests, reviews, emails, files and messages. A
-          manager can write a private note about their leaving, which only the owner and managers can read. If they join
+          manager can write a private note about their leaving, which only the CEO and managers can read. If they join
           again, they come back as the same person.
         </p>
         <p>
-          The owner can choose to keep former employees&apos; records for a number of years after their last working day. When
+          The CEO can choose to keep former employees&apos; records for a number of years after their last working day. When
           that time is up, or straight away if someone asks to be erased, their name, email, phone, notes, private items,
           time notes and the text of their messages are removed, and they are shown as a numbered former employee. Counts, hours and dates stay. Their
           sign-in account loses its name and email too. If discussion notes mention them, a manager has to edit those notes.
@@ -281,7 +280,7 @@ export function PrivacyNotice({ nested = false }: { nested?: boolean }) {
               {contact}
             </a>
           ) : (
-            "the owner of this site"
+            "the CEO"
           )}
           .
         </p>

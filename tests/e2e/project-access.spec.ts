@@ -129,7 +129,7 @@ test("the owner gives access, and it counts at once", async ({ page, context }) 
   await signInAs(context, admin);
   await page.goto("/managers/access");
   await expect(page).toHaveURL("/");
-  await expect(page.getByText("You don't have access to any projects yet. Ask the owner.")).toBeVisible();
+  await expect(page.getByText("You don't have access to any projects yet. Ask the CEO.")).toBeVisible();
 
   await signInAs(context, await ensureSuperAdmin());
   await page.goto("/managers?tab=current");

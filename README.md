@@ -10,8 +10,8 @@ A web app for recording who attends project meetings, with Google sign-in and ma
 
 | Role | Can do |
 | --- | --- |
-| Owner (`super_admin`) | Everything, in every project. Only they create and archive projects, approve managers, give project access, choose tech leads, turn managers into employees and back, read the audit log, set how long former employees' records are kept, and delete records added by mistake. One permanent account. |
-| Manager (`admin`) | Only what the owner gives them, project by project. See [Project access](#project-access). |
+| CEO (`super_admin`) | Everything, in every project. Only they create and archive projects, approve managers, give project access, choose tech leads, turn managers into employees and back, read the audit log, set how long former employees' records are kept, and delete records added by mistake. One permanent account. |
+| Manager (`admin`) | Only what the CEO gives them, project by project. See [Project access](#project-access). |
 | Employee (`employee`) | See their own attendance and reports, connect their own GitHub account, change their own name, and see and add links to their project's files. Nothing else, unless they are a [tech lead](#tech-leads). |
 | Waiting (`pending`) | Ask to be added as an employee, or ask for manager access. |
 | Rejected or revoked (`rejected`, `revoked`) | See a "not approved" page. |
@@ -22,7 +22,7 @@ The rules are enforced in Postgres with Row Level Security, so they also hold fo
 
 ### Project access
 
-The owner gives each manager access to one project at a time, under **Managers > Project access** or in the project's settings. Someone newly approved starts with none.
+The CEO gives each manager access to one project at a time, under **Managers > Project access** or in the project's settings. Someone newly approved starts with none.
 
 | Level | Can do |
 | --- | --- |
@@ -36,7 +36,7 @@ The owner gives each manager access to one project at a time, under **Managers >
 
 ### Tech leads
 
-A tech lead is an employee who also has View or Edit on the one project they are on. They keep all their employee pages. The owner sets it on the project's **People** tab or under **Managers > Project access**.
+A tech lead is an employee who also has View or Edit on the one project they are on. They keep all their employee pages. The CEO sets it on the project's **People** tab or under **Managers > Project access**.
 
 - They see and change the project as a manager with the same level does, with these exceptions, which the database enforces:
   - They never act on themselves: not their own attendance, weekly report, employee record or requests. They cannot delete a meeting they attended or were expected at.
@@ -50,13 +50,13 @@ In the database, every rule about a project asks `private.can_view_project` or `
 Employees sign in with Google too. There are two ways in:
 
 - **Added first:** put their Google email on their employee record, by hand or by CSV. The account is linked the first time they sign in, with no approval.
-- **Asking to join:** someone who is not recognised chooses **I'm an employee**, then enters their name and project. A manager with Edit on that project can correct and approve it under **Requests** (the owner: **Managers > Employee requests**). They start on the day they are approved, so earlier meetings do not count as missed. If they are already listed, add their email to that record instead of approving.
+- **Asking to join:** someone who is not recognised chooses **I'm an employee**, then enters their name and project. A manager with Edit on that project can correct and approve it under **Requests** (the CEO: **Managers > Employee requests**). They start on the day they are approved, so earlier meetings do not count as missed. If they are already listed, add their email to that record instead of approving.
 
 Good to know:
 
 - Only an email that Google has verified counts. Changing it on the record, or archiving the employee, ends their access at the next request.
 - If the email belongs to a manager, manager access wins. If it belongs to a revoked manager, they stay revoked.
-- **Make manager**, on an employee's page, turns them into a manager. Their record is archived with its attendance and reports, and they start with no project access. Only the owner can do this.
+- **Make manager**, on an employee's page, turns them into a manager. Their record is archived with its attendance and reports, and they start with no project access. Only the CEO can do this.
 - **Make employee**, under **Managers > Current managers**, does the reverse. It takes away all their project access and adds them to one project. If they were an employee there before, that record comes back.
 - **Revoke** locks someone out. They cannot be added as an employee afterwards.
 - Employees have no direct access to any table. They use functions that return only their own data, because the tables also hold notes written by managers.
@@ -64,7 +64,7 @@ Good to know:
 
 ### Moving to another project
 
-**Move to another project** is on the employee's page, for the owner and for managers with Edit on both projects. Choose the new project and the move date, which can be today or earlier.
+**Move to another project** is on the employee's page, for the CEO and for managers with Edit on both projects. Choose the new project and the move date, which can be today or earlier.
 
 - It is the same person: same sign-in, employee ID, GitHub account and review history. They do not have to sign in or connect anything again.
 - Nothing is deleted. Attendance and reports before the move date stay with the old project, which shows the person as **(moved)** and stops expecting them. The new project expects them from that date.
@@ -153,7 +153,7 @@ Managers with Edit on a project can email its team from the **Email** tab. Each 
 **How a conversation flows**
 
 1. You email the team from the **Email** tab. Each person's copy has its own reply address.
-2. Someone replies. The app records it and forwards the whole reply to you. If you have lost the project, the owner gets it instead.
+2. Someone replies. The app records it and forwards the whole reply to you. If you have lost the project, the CEO gets it instead.
 3. You press **Reply** in Gmail as usual. Your answer goes to an address that belongs to you, for that person in that conversation. The app records it and sends it on from `team@updates.nasken.ai` under your name.
 4. Their next reply comes back the same way. Both of you see one thread.
 
@@ -212,10 +212,10 @@ How the figures count:
 
 Who can see it:
 
-- The owner, and a project's managers and tech lead, always see the time on it. They never see breaks or labels.
+- The CEO, and a project's managers and tech lead, always see the time on it. They never see breaks or labels.
 - Each person chooses who else sees their time: **Only me** (the default), **My project team**, **Chosen people** or **Everyone at Nasken**. One entry can have its own setting. A label's name is never shown to anyone else.
 - Deleting an employee leaves their time in place, so that the project's totals stay right.
-- Row Level Security enforces this, for the owner too. Whoever runs the database can technically read everything, and the privacy page says so.
+- Row Level Security enforces this, for the CEO too. Whoever runs the database can technically read everything, and the privacy page says so.
 
 ## To-dos, the timeline and the calendar
 
@@ -223,7 +223,7 @@ Who can see it:
 
 **Timeline** shows a day or a week, in the viewer's timezone: their own lane first, then one for each person who has shared something with them. Project meetings and report due dates are in the viewer's own lane. Managers and tech leads also see lanes for the time on their projects.
 
-- **Sharing** works the same for time and to-dos: one setting for each kind, and any item can have its own. To-dos start as **Only me**, for the owner too, and a project on a to-do does not share it.
+- **Sharing** works the same for time and to-dos: one setting for each kind, and any item can have its own. To-dos start as **Only me**, for the CEO too, and a project on a to-do does not share it.
 - Shared items are read-only. "My project team" always means the team as it is now.
 - The database decides who sees what: Row Level Security for the tables, and the same check inside the `timeline` function. A test runs every setting against every kind of viewer, through both.
 - A running clock is shown only to the person whose it is.
@@ -236,31 +236,33 @@ Who can see it:
 
 Phones can add the app to the home screen, where it opens without the browser around it.
 
-## Work items, blockers and Catch-up
+## Work items and Catch-up
 
-- **Work items** are requests of any kind, separate from to-dos, which stay personal. Anyone in a project asks someone there (its active employees, anyone with access to it, or the owner) with a title, details and a due date. The default is 2 working days, Monday to Friday in the project's timezone, set per project under **Settings > Work items**.
+Need an answer? Mention someone in Messages. Need something done by a date? Make a work item.
+
+- **Work items** are requests of any kind, separate from to-dos, which stay personal. Anyone in a project asks someone there (its active employees, anyone with access to it, or the CEO) with a title, details and a due date. The default is 2 working days, Monday to Friday in the project's timezone, set per project under **Settings > Work items**.
 - The person asked marks it **Start**, **Mark done** or **Decline** (with a reason). Both people can **Add update**. The person who asked can reassign or cancel it. Every change is kept with who and when, and nothing is deleted.
-- **Who sees an item:** the two people, editors of the project, and its managers and the owner. **My work** lists only what is assigned or escalated to you, and what you wait on.
-- **Overdue** is worked out when a page is read. An overdue item shows under **Escalated** for the project's managers and the owner. The daily job records the escalation once and, if email is set up, sends each of them one digest.
-- **Blockers:** anyone in a project raises one, and everyone there sees it. **I'm on it** gives that person a work item linked to it, and marking that done resolves the blocker. The person who raised it or a manager can also resolve or reopen it, with a note.
+- **Who sees an item:** the two people, editors of the project, and its managers and the CEO. **My work**, for managers and the CEO, is one list of what is assigned or escalated to you and what you wait on, each item once, overdue first. An employee's work items are on their project's **Work** tab.
+- **Overdue** is worked out when a page is read. An overdue item is escalated: it shows on **My work** for the project's managers and the CEO. On Home and in the bell, two or more become one line, grouped in `lib/attention-state.ts`; the morning email still lists each one. The daily job records the escalation once and, if email is set up, sends each of them one digest.
+- **Blockers** were removed from the app. The database keeps their tables and functions, with their tests, so they can come back. `/work/blockers/...` opens **My work**, or the **Work** tab for an employee. The **Blockers** field of a weekly report is something else.
 - **Catch-up** shows what happened since you last pressed **Mark as caught up**, or in days you choose, grouped by day in your own time zone, with what is waiting on you and what you're waiting on.
-- Each project has a **Work** tab: overdue and open items, open and resolved blockers, and the history with filters, as a CSV download.
-- When someone leaves, the open items they were asked for go back to whoever asked, with a note saying why. Items they asked for stay for a manager to reassign, and their blockers stay open. The leaver summary lists both.
+- Each project has a **Work** tab: overdue and open items, and the history with filters, as a CSV download.
+- When someone leaves, the open items they were asked for go back to whoever asked, with a note saying why. Items they asked for stay for a manager to reassign. The leaver summary lists both.
 
 ## Feedback
 
 - **Send feedback**, at the bottom of everyone's menu, opens `/feedback/new`. Choose **Something is broken** or **Idea or new feature**, a title, details, and how much it affects your work, with an optional PNG or JPEG screenshot up to 5 MB.
 - The form shows what is sent with it before sending: the page you came from (a path on this site, never a full address), the app version (`VERCEL_GIT_COMMIT_SHA`, short), your time zone and your browser. Nothing else is collected.
-- Screenshots go straight from the browser to the private `feedback` storage bucket, through a one-time upload link made for the sender, so a large file never passes through the app's server. Only the sender and the owner can read them, through links that work for five minutes.
-- **My feedback** (`/feedback`) lists your requests with their status and last reply. A dot on **Send feedback** means the owner replied or changed a status since you last opened it. If email is set up, you also get an email.
-- The owner's **Feedback** inbox (`/feedback/inbox`) has every request, with filters, search and a CSV download. **Copy for Claude Code** copies a ready-to-paste prompt without the sender's name or email. A request set to done can carry the pull request link, which the sender sees as "Fixed in".
+- Screenshots go straight from the browser to the private `feedback` storage bucket, through a one-time upload link made for the sender, so a large file never passes through the app's server. Only the sender and the CEO can read them, through links that work for five minutes.
+- **My feedback** (`/feedback`) lists your requests with their status and last reply. A dot on **Send feedback** means the CEO replied or changed a status since you last opened it. If email is set up, you also get an email.
+- The CEO's **Feedback** inbox (`/feedback/inbox`) has every request, with filters, search and a CSV download. **Copy for Claude Code** copies a ready-to-paste prompt without the sender's name or email. A request set to done can carry the pull request link, which the sender sees as "Fixed in".
 - The files are in Neon Object Storage. Who may add or read each one is decided by policies on `storage.objects` in Postgres, and the app signs a link only after asking. With `npm run dev` there is no storage unless you set the `AWS_*` variables.
 
 ## Knowledge
 
 - **Knowledge** (`/knowledge`) holds the company's rules, best practices and how-tos. It has a search, **Required reading** the viewer hasn't confirmed, sections in the order managers set (none to start with), each project's pages under its name, and **Recently updated**.
-- A page is for the **Company** or for one project. A project's pages are read by its people, its managers and the owner, and linked from its home. People who have left lose access after their last working day.
-- The owner and managers create, edit, publish, archive and order sections and pages; a project's tech leads do this for its pages. Anyone else writes a draft or presses **Suggest an edit**, and a reviewer publishes it, asks for changes or declines it from **To review**. The writer follows it under **My drafts**.
+- A page is for the **Company** or for one project. A project's pages are read by its people, its managers and the CEO, and linked from its home. People who have left lose access after their last working day.
+- The CEO and managers create, edit, publish, archive and order sections and pages; a project's tech leads do this for its pages. Anyone else writes a draft or presses **Suggest an edit**, and a reviewer publishes it, asks for changes or declines it from **To review**. The writer follows it under **My drafts**.
 - Pages are Markdown, shown without any raw HTML; links open in a new tab with `rel="noreferrer"`, and only http(s), mailto and site links work. Images are PNG or JPEG up to 5 MB in the private `knowledge` bucket.
 - **History** keeps every version and compares any two; restoring makes a new version. A page can be required reading for everyone or one project's people. Each edit is a **Small fix** (confirmations stay) or **Changed the rules** (everyone confirms again). **Who has read it** lists confirmations, with a CSV download. If email is set up, people get one email when a required page is published or its rules change.
 - Each page has **Questions**; publishers accept an answer and can add it to the page.
@@ -268,8 +270,8 @@ Phones can add the app to the home screen, where it opens without the browser ar
 ## Messages
 
 - **Messages** (`/messages`) has one channel for each project and one called **Everyone**. They exist by themselves: a channel is a project (or no project), not a row of its own.
-- A project's channel is for the people who work on it, its managers and the owner. Everyone is for every member. Both use `private.reads_knowledge`, the same rule as Knowledge, on every request, so moving project or leaving ends it at once. A tech lead with only View on another project isn't in its channel. An archived project's channel can be read, and messages in it can still be deleted, but not written or changed.
-- A message is up to 4,000 characters of Markdown, without images. It can answer an earlier one and mention people in the channel, who are stored as profile ids. Its author can change it for 15 minutes and delete it at any time. Whoever can edit the project can delete any message in its channel; only the owner can in Everyone. Deleting removes the text from the database, and the audit log records it without the text. Each person can send 20 messages a minute.
+- A project's channel is for the people who work on it, its managers and the CEO. Everyone is for every member. Both use `private.reads_knowledge`, the same rule as Knowledge, on every request, so moving project or leaving ends it at once. A tech lead with only View on another project isn't in its channel. An archived project's channel can be read, and messages in it can still be deleted, but not written or changed.
+- A message is up to 4,000 characters of Markdown, without images. It can answer an earlier one and mention people in the channel, who are stored as profile ids. Its author can change it for 15 minutes and delete it at any time. Whoever can edit the project can delete any message in its channel; only the CEO can in Everyone. Deleting removes the text from the database, and the audit log records it without the text. Each person can send 20 messages a minute.
 - The browser makes each message's id, so **Try again** after a lost answer finds the message that was saved and can't send it twice.
 - **Unread:** one row for each person and channel holds the last message read. The sidebar shows the count, worked out on page load. Replies are also under **New for you**, and mentions under **To do** until they are answered.
 - **Mentions** (`/messages/mentions`) lists the messages that mention the viewer: **Waiting**, the longest waiting first, and **Done**, the newest first. One is done when they answer it with **Reply** or press **Done**; reading the channel changes nothing here, and nothing here marks the channel as read. `private.my_mentions` works it out from the messages each time, so only the marks are stored (`mention_marks`), and nobody else can see them. In an archived project nobody can answer, so nothing there waits.
@@ -280,14 +282,14 @@ Phones can add the app to the home screen, where it opens without the browser ar
 
 ## When someone leaves
 
-- **Mark as left:** on the person's page, the owner or a manager with Edit on their project enters the last working day, which can be in the past or to come, and an optional private note. Only the owner and managers read the note. The owner marks managers as left on **Managers**.
+- **Mark as left:** on the person's page, the CEO or a manager with Edit on their project enters the last working day, which can be in the past or to come, and an optional private note. Only the CEO and managers read the note. The CEO marks managers as left on **Managers**.
 - **From the day after:** they can't sign in, and see "Your access ended on" that day instead. Any tech lead or manager access ends. Review requests waiting for them are cancelled, they leave team email, and meetings after that day never count as missed. A daily job archives them.
 - **Kept:** attendance, meetings, reports, time, to-dos and events shared with others, pull requests and reviews (by GitHub username), review requests, email records, files and the audit log, all with their name. What they kept private stays private: nobody can open it.
 - **Restore** brings the same person back with all their history. A tech lead level is not given back.
 - **Leaver summary:** a page for each former employee, for managers, with projects and dates, roles and access, attendance per project, hours by project and month, weekly reports, pull requests, review requests, emails (subjects only) and files. **Save as PDF** prints it with nothing else on the page. **Download CSV files (zip)** gives one file for each part.
 - **People > Archived** lists former employees with their last working day.
-- **Delete** is for records added by mistake. The owner can delete only someone with no attendance, reports, time, reviews or emails. Otherwise the page explains why and offers **Mark as left**.
-- **Retention:** under **People > Archived**, the owner can choose how many years to keep former employees' records. With no number, nothing is removed. When the time is up, the daily job replaces their name, email, phone, notes, private items, time notes and the text of their messages with "Former employee #N". Counts, hours and dates stay, so totals still add up. **Erase personal details now**, on the leaver summary, does the same straight away for someone who asks to be erased.
+- **Delete** is for records added by mistake. The CEO can delete only someone with no attendance, reports, time, reviews or emails. Otherwise the page explains why and offers **Mark as left**.
+- **Retention:** under **People > Archived**, the CEO can choose how many years to keep former employees' records. With no number, nothing is removed. When the time is up, the daily job replaces their name, email, phone, notes, private items, time notes and the text of their messages with "Former employee #N". Counts, hours and dates stay, so totals still add up. **Erase personal details now**, on the leaver summary, does the same straight away for someone who asks to be erased.
 
 ## Project files
 
@@ -401,7 +403,7 @@ In the [Google Cloud console](https://console.cloud.google.com), create a projec
 
 ### 4. Check it
 
-1. Open the production site and sign in with the owner account. You should see **Owner** under your name and a **Managers** link straight away.
+1. Open the production site and sign in with the CEO account. You should see **CEO** under your name and a **Managers** link straight away.
 2. In a private window, sign in with a different Google account. You should be asked how you will use Attendance. Choose **Request manager access**.
 3. Approve that account under **Managers**, then choose **Check again** in the private window.
 4. With previews on, repeat on a preview deployment. Its users are separate from production's.
@@ -531,7 +533,7 @@ For business use, plan on **Vercel Pro** ($20 per developer a month) and a paid 
 
 Before real data goes in, set up the separate private repository `attendance-ops`. It takes encrypted nightly backups. It was written for Supabase, so point it at Neon first. Until its first backup has run and you have restored it once, **there are no backups**.
 
-## Changing the owner
+## Changing the CEO
 
 The address is defined once, in the SQL function `private.super_admin_email()`. Nothing in the app can change it. To move it, the new person must have signed in once; then add a migration:
 
@@ -540,7 +542,7 @@ create or replace function private.super_admin_email() returns text
 language sql immutable set search_path = ''
 as $$ select 'new.person@example.com'::text $$;
 
--- The order matters: only one owner can exist at a time.
+-- The order matters: only one CEO can exist at a time.
 update public.profiles set role = 'admin' where role = 'super_admin';
 update public.profiles set role = 'super_admin' where email = private.super_admin_email();
 ```

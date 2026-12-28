@@ -31,7 +31,7 @@ import { Labels } from "./labels";
 
 export const metadata: Metadata = { title: "Settings" };
 
-const roleNames = { super_admin: "Owner", admin: "Manager", employee: "Employee" } as Record<string, string>;
+const roleNames = { super_admin: "CEO", admin: "Manager", employee: "Employee" } as Record<string, string>;
 
 /** Everything a person sets for themselves, in one place. The Owner also sets a few things for the organisation. */
 export default async function SettingsPage({ searchParams }: PageProps<"/settings">) {
@@ -122,7 +122,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
         </Group>
         <Group id="sharing-time" title="Time">
           <p className="text-muted-foreground">
-            Your time is private to you. Nobody else in Nasken AI sees it, not even your manager or the Owner, unless you share it here. Breaks
+            Your time is private to you. Nobody else in Nasken AI sees it, not even your manager or the CEO, unless you share it here. Breaks
             and the names of your labels are never shown to anyone.
           </p>
           <SharingForm kind="time" idPrefix="time-" people={people} hasTeam={hasTeam} initial={time} time={{ project: hasTeam ? (await getMyAccount()).project_name : null }} />
@@ -141,7 +141,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
       </Section>
 
       {owner && (
-        <Section id="organisation" title="Organisation" description="Only you, as the Owner, see this part.">
+        <Section id="organisation" title="Organisation" description="Only you, as the CEO, see this part.">
           <h3 className="font-medium">Email and GitHub</h3>
           <ul className="space-y-1">
             <li>

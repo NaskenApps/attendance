@@ -1,6 +1,6 @@
-# For the Owner
+# For the CEO
 
-The Owner sees every project and is the only one who manages managers. Everything in [For managers](/knowledge/guide/managers) applies too.
+The CEO sees every project and is the only one who manages managers. Everything in [For managers](/knowledge/guide/managers) applies too.
 
 ## Where things are
 

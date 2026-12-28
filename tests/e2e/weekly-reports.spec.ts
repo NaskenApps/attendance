@@ -152,3 +152,21 @@ test("weekly reports can be set up for a project and turned off", async ({ page,
   await page.goto("/my/project/reports");
   await expect(page.getByText("Your project does not use weekly reports")).toBeVisible();
 });
+
+test("on a computer, the report's own Blockers field is filled in and saved", async ({ browser }) => {
+  const project = await addProjectRow(`Weekly blockers ${Date.now()}`);
+  await sql("update public.projects set reports_from = '2020-01-01' where id = $1", [project]);
+  const email = uniqueEmail("weekly");
+  await addEmployeeRow(project, "Priya Example", { email, start: "2026-01-01" });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
+  await signInAs(context, await createAuthUser(email));
+  const page = await context.newPage();
+  await page.goto("/my/project/reports");
+  await page.getByRole("link", { name: "Write this week's report" }).click();
+  await page.getByLabel("What I did").fill("Drew the plan");
+  await page.getByLabel("Blockers").fill("Waiting for the survey");
+  await expect(page.getByText("Draft saved")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Blockers")).toHaveValue("Waiting for the survey");
+  await context.close();
+});

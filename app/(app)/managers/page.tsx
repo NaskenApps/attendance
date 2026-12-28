@@ -40,7 +40,7 @@ const optionsFor: Record<Role, Decision[]> = {
 };
 
 const statuses: Record<Role, { label: string; tone: StatusTone }> = {
-  super_admin: { label: "Owner, permanent", tone: "good" },
+  super_admin: { label: "CEO, permanent", tone: "good" },
   admin: { label: "Manager", tone: "good" },
   employee: { label: "Employee", tone: "neutral" },
   pending: { label: "Waiting", tone: "warn" },

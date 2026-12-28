@@ -51,7 +51,7 @@ function LeaveForm({ kind, id, earliest, today, onDone }: Props & { onDone: () =
         error={errors?.last_day?.[0]}
         hint="It can be today, a past day, or a day to come."
       />
-      <Field help="Only managers and the Owner see this note. The person never does."
+      <Field help="Only managers and the CEO see this note. The person never does."
         name="note"
         id="leave-note"
         label="Private note (optional)"
@@ -59,7 +59,7 @@ function LeaveForm({ kind, id, earliest, today, onDone }: Props & { onDone: () =
         maxLength={1000}
         defaultValue={values?.note}
         error={errors?.note?.[0]}
-        hint="Only the owner and managers can read it."
+        hint="Only the CEO and managers can read it."
       />
       <FormMessage state={state} />
       <div className="flex justify-end">

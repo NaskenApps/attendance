@@ -35,7 +35,7 @@ const daily: MenuItem[] = [
 export function menuFor({ role, waiting, manages, leads, project, views = [] }: MenuViewer): MenuItem[][] {
   if (role === "employee") {
     // Their project is the centre: its tabs hold work, reviews, weekly reports, files and the calendar.
-    // Its Work tab is their one place for work, so a work item's or blocker's page is under it too.
+    // Its Work tab is their one place for work, so a work item's page is under it too.
     // A tech lead's own project pages are tabs there too, and the projects they may view hang under it.
     const own: MenuItem = {
       href: "/my/project",

@@ -1,19 +1,16 @@
 import Link from "next/link";
 import { addDays, formatDay } from "@/lib/dates";
 import { listProjects } from "@/lib/projects";
-import { getViewer } from "@/lib/auth";
-import { catchUpAddress, describeEntry, type CatchUpEntry } from "@/lib/work";
+import { describeEntry } from "@/lib/work";
 import { getCatchUp } from "@/lib/work-data";
 
 /**
- * What happened to this project's work items and blockers in the last 7 days, from the same feed as Home.
+ * What happened to this project's work items in the last 7 days, from the same feed as Home.
  * The feed names projects, not ids, so a name two projects share shows nothing rather than mix them up.
  * Nothing at all when there was no activity.
  */
 export async function ProjectActivity({ project, today }: { project: { id: string; name: string }; today: string }) {
-  const [data, projects, viewer] = await Promise.all([getCatchUp(addDays(today, -6), today), listProjects(), getViewer()]);
-  // A tech lead is an employee: their team's blockers are on their project's Work tab.
-  const href = (entry: CatchUpEntry) => catchUpAddress(entry, viewer?.profile?.role === "employee");
+  const [data, projects] = await Promise.all([getCatchUp(addDays(today, -6), today), listProjects()]);
   if (projects.filter(({ name }) => name === project.name).length !== 1) return null;
   const days = data.days
     .map(({ day, entries }) => ({ day, entries: entries.filter((entry) => entry.project === project.name) }))
@@ -32,7 +29,7 @@ export async function ProjectActivity({ project, today }: { project: { id: strin
             {entries.map((entry) => (
               <li key={entry.id} className="flex gap-3">
                 <span className="w-12 shrink-0 text-muted-foreground tabular-nums">{local(entry.at)}</span>
-                <Link className="link min-w-0 break-words" href={href(entry)}>
+                <Link className="link min-w-0 break-words" href={`/work/${entry.item_id}`}>
                   {describeEntry(entry)}
                 </Link>
               </li>

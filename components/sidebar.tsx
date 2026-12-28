@@ -38,7 +38,7 @@ const icons: Record<string, LucideIcon> = {
   "/reports": BarChart3,
 };
 
-const roleNames: Partial<Record<Role, string>> = { super_admin: "Owner", admin: "Manager", employee: "Employee" };
+const roleNames: Partial<Record<Role, string>> = { super_admin: "CEO", admin: "Manager", employee: "Employee" };
 
 type Props = {
   role: Role;

@@ -39,29 +39,6 @@ export async function createWorkItem(_previous: ItemState, formData: FormData): 
   redirect(`/work/${data}?added=1`);
 }
 
-export type BlockerState = FormState<"project_id" | "what" | "why" | "unblocker_id" | "item_id">;
-const blockerSchema = z.object({
-  project_id: z.uuid("Choose a project"),
-  what: text(200, "Say what is blocked"),
-  why: text(2000, "Say why"),
-  unblocker_id: z.uuid().or(z.literal("")).transform((value) => value || undefined),
-  item_id: z.uuid().or(z.literal("")).transform((value) => value || undefined),
-});
-
-export async function raiseBlocker(_previous: BlockerState, formData: FormData): Promise<BlockerState> {
-  await requireMember();
-  const values = readFields(formData, ["project_id", "what", "why", "unblocker_id", "item_id"]);
-  const parsed = blockerSchema.safeParse(values);
-  if (!parsed.success) return { values, errors: z.flattenError(parsed.error).fieldErrors };
-  const { project_id, what, why, unblocker_id, item_id } = parsed.data;
-  const { data, error } = await (await createClient()).rpc("raise_blocker", {
-    p_project_id: project_id, p_what: what, p_why: why, p_unblocker_id: unblocker_id, p_item_id: item_id,
-  });
-  if (error) return { values, message: tryAgain };
-  refresh();
-  redirect(`/work/blockers/${data}?added=1`);
-}
-
 export type NoteState = FormState<"note">;
 const noteSchema = (required: boolean) => z.object({ note: required ? text(2000, "Write a note") : optionalText(2000) });
 
@@ -88,28 +65,6 @@ export async function changeWorkItem(
         : change.kind === "reassign"
           ? await supabase.rpc("reassign_work_item", { p_item_id: item, p_assignee_id: z.uuid().parse(change.assignee), p_note: note })
           : await supabase.rpc("cancel_work_item", { p_item_id: item, p_note: note });
-  if (error) return { values, message: tryAgain };
-  refresh();
-  return {};
-}
-
-export async function takeBlocker(id: string): Promise<{ message?: string }> {
-  await requireMember();
-  const { data, error } = await (await createClient()).rpc("take_blocker", { p_blocker_id: z.uuid().parse(id) });
-  if (error?.code === "PT409") return { message: "Someone is already on it, or it was resolved. Reload the page." };
-  if (error) return { message: tryAgain };
-  refresh();
-  redirect(`/work/${data}?taken=1`);
-}
-
-export async function settleBlocker(kind: "resolve" | "reopen", id: string, _previous: NoteState, formData: FormData): Promise<NoteState> {
-  await requireMember();
-  const values = readFields(formData, ["note"]);
-  const parsed = noteSchema(true).safeParse(values);
-  if (!parsed.success) return { values, errors: z.flattenError(parsed.error).fieldErrors };
-  const supabase = await createClient();
-  const args = { p_blocker_id: z.uuid().parse(id), p_note: parsed.data.note };
-  const { error } = kind === "resolve" ? await supabase.rpc("resolve_blocker", args) : await supabase.rpc("reopen_blocker", args);
   if (error) return { values, message: tryAgain };
   refresh();
   return {};

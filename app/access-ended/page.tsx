@@ -16,7 +16,7 @@ export default async function AccessEndedPage() {
     <MessagePage title="Access ended">
       <p className="text-muted-foreground">
         Your access ended on {formatDay(viewer.ended)}. Your attendance, reports and other work are kept. If you are joining again, ask your
-        manager or the owner to restore your access.
+        manager or the CEO to restore your access.
       </p>
       <SignOutButton />
     </MessagePage>
